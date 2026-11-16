@@ -496,22 +496,22 @@
                             // }]
                         },
                         {
-                            label: "Shoulder",
-                            name: 'kameez_shoulder',
-                            input_type: 'input',
-                            // extra_fields: [{
-                            //     label: "Shoulder Extra",
-                            //     name: "kameez_shoulder_extra1"
-                            // }]
-                        },
-
-                        {
                             label: "Sleeve",
                             name: 'kameez_sleeve',
                             input_type: 'input',
                             // extra_fields: [{
                             //     label: "Sleeve Extra",
                             //     name: "kameez_sleeve_extra1"
+                            // }]
+                        },
+
+                        {
+                            label: "Shoulder",
+                            name: 'kameez_shoulder',
+                            input_type: 'input',
+                            // extra_fields: [{
+                            //     label: "Shoulder Extra",
+                            //     name: "kameez_shoulder_extra1"
                             // }]
                         },
                         {
