@@ -285,8 +285,8 @@
                         </div>
                         <div class="col-md-3 col-lg-2 mb-2">
                             <strong>Total Discount:</strong>
-                            <button type="button" class="btn btn-sm btn-link p-0 ms-1" data-bs-toggle="modal" data-bs-target="#editDiscountModal" title="Edit Discount">
-                                <i class="mdi mdi-pencil-outline fs-14"></i>
+                            <button type="button" class="btn btn-sm btn-danger ms-1" style="padding:2px 8px; border-radius:4px; font-size:12px;" data-bs-toggle="modal" data-bs-target="#editDiscountModal" title="Edit Discount">
+                                Add Discount
                             </button>
                             <br>
                             <span class="fs-16 fw-semibold text-info" id="discountDisplay">Rs {{ number_format($totalDiscount ?? 0, 2) }}</span>
@@ -381,7 +381,7 @@
                                                                     $payment->amount - $alreadyRefunded;
                                                             @endphp
                                                             @if ($availableToRefund > 0)
-                                                                <button type="button" class="btn btn-sm me-1"
+                                                                <button type="button" class="btn btn-sm"
                                                                     style="background-color:#16A34A; color:#fff;"
                                                                     data-bs-toggle="modal"
                                                                     data-bs-target="#refundModal{{ $payment->id }}">
@@ -393,8 +393,8 @@
                                                         @else
                                                             <span class="badge bg-danger me-1">Refunded</span>
                                                         @endif
-                                                        <button type="button" class="btn btn-sm btn-danger delete-payment-btn"
-                                                            data-payment-id="{{ $payment->id }}"
+                                                        <button type="button" class="btn btn-sm btn-danger"
+                                                            onclick="deletePayment({{ $payment->id }})"
                                                             title="Delete this payment">
                                                             <i class="mdi mdi-delete"></i>
                                                         </button>
@@ -487,15 +487,6 @@
                             <small class="text-muted">Remaining: Rs <span id="remainingAmount">{{ number_format($remaining, 2) }}</span></small>
                         </div>
 
-                        <div class="mb-3">
-                            <label class="form-label">Discount (Rs)</label>
-                            <div class="input-group">
-                                <input type="number" class="form-control" name="discount_amount" id="paymentDiscount"
-                                    step="0.01" min="0.00" max="{{ $remaining }}" value="0.00">
-                                <button type="button" class="btn btn-outline-secondary" onclick="setMaxAmount()">Max</button>
-                            </div>
-                            <small class="text-muted">Apply discount/written-off amount (optional)</small>
-                        </div>
 
                         <div class="mb-3">
                             <label class="form-label">Payment Method <span class="text-danger">*</span></label>
@@ -682,7 +673,7 @@
         @endif
     @endforeach
 
-    <!-- Edit Discount Modal -->
+        <!-- Edit Discount Modal -->
     <div class="modal fade" id="editDiscountModal" tabindex="-1" aria-labelledby="editDiscountModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -692,7 +683,7 @@
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <form id="editDiscountForm">
+                <form id="editDiscountForm" onsubmit="return submitEditDiscount(event)" data-url="{{ route('sewing-orders.update-discount', $sewingOrder->id) }}">
                     @csrf
                     @method('PATCH')
                     <div class="modal-body">
@@ -705,10 +696,6 @@
                             <input type="number" class="form-control" name="discount_amount" id="editDiscountAmount"
                                 step="0.01" min="0" max="{{ $sewingOrder->total_amount }}"
                                 value="{{ number_format($totalDiscount ?? 0, 2, '.', '') }}" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Net Paid So Far</label>
-                            <input type="text" class="form-control" value="Rs {{ number_format($netPaid, 2) }}" readonly>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -1098,6 +1085,9 @@ if (isset($measurement['data'])) {
         @endif
     @endforeach
 
+
+    
+
 @endsection
 
 @section('js')
@@ -1254,42 +1244,6 @@ if (isset($measurement['data'])) {
                 });
         });
 
-        // Edit Discount form handler
-        document.getElementById('editDiscountForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            const formData = new FormData(this);
-            const submitButton = this.querySelector('button[type="submit"]');
-            submitButton.disabled = true;
-            submitButton.textContent = 'Updating...';
-
-            fetch('{{ route('sewing-orders.update-discount', $sewingOrder->id) }}', {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'X-Requested-With': 'XMLHttpRequest',
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                    }
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        const modal = bootstrap.Modal.getInstance(document.getElementById('editDiscountModal'));
-                        modal.hide();
-                        window.location.reload();
-                    } else {
-                        alert('Error: ' + data.message);
-                        submitButton.disabled = false;
-                        submitButton.textContent = 'Update Discount';
-                    }
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    alert('An error occurred. Please try again.');
-                    submitButton.disabled = false;
-                    submitButton.textContent = 'Update Discount';
-                });
-        });
 
         document.getElementById('refundAmount').addEventListener('input', function() {
             const refundable = parseFloat(document.getElementById('refundableAmount').textContent.replace(
@@ -1403,4 +1357,69 @@ if (isset($measurement['data'])) {
             });
         });
     </script>
+
+    <script>
+    
+    function submitEditDiscount(e) {
+        e.preventDefault();
+        var form = document.getElementById('editDiscountForm');
+        var formData = new FormData(form);
+        var submitButton = form.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        submitButton.textContent = 'Updating...';
+
+        fetch(form.dataset.url, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+            }
+        })
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            if (data.success) {
+                window.location.reload();
+            } else {
+                alert('Error: ' + data.message);
+                submitButton.disabled = false;
+                submitButton.textContent = 'Update Discount';
+            }
+        })
+        .catch(function(error) {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+            submitButton.disabled = false;
+            submitButton.textContent = 'Update Discount';
+        });
+        return false;
+    }
+
+    function deletePayment(paymentId) {
+        if (!confirm('Are you sure you want to DELETE this payment? This action cannot be undone.')) {
+            return;
+        }
+        fetch('/payments/' + paymentId, {
+            method: 'DELETE',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                window.location.reload();
+            } else {
+                alert('Error: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+        });
+    }
+    </script>
+
 @endsection

@@ -294,8 +294,8 @@ class SewingOrderController extends Controller
         $customers = Customer::with('measurements')->get();
         $workers = User::all();
 
-        if (in_array($sewingOrder->order_status, ['cancelled', 'delivered'])) {
-            return redirect()->back()->with('error', 'You cannot edit an order, if that is cancelled or delivered.');
+        if (in_array($sewingOrder->order_status, ['cancelled'])) {
+            return redirect()->back()->with('error', 'You cannot edit an order, if that is cancelled.');
         }
 
 
@@ -844,6 +844,7 @@ class SewingOrderController extends Controller
         ];
     }
 
+
     /**
      * Update the discount amount for a sewing order (AJAX)
      */
@@ -857,7 +858,6 @@ class SewingOrderController extends Controller
         try {
             $newDiscount = floatval($validated['discount_amount']);
 
-            // Ensure discount doesn't exceed total amount
             if ($newDiscount > $sewing_order->total_amount) {
                 return response()->json([
                     'success' => false,
@@ -865,7 +865,6 @@ class SewingOrderController extends Controller
                 ], 400);
             }
 
-            // Ensure discount doesn't cause negative remaining (i.e. discount + paid > total)
             $totalPaid = $sewing_order->payments()->where('type', 'payment')->sum('amount');
             $totalRefunded = $sewing_order->payments()->where('type', 'refund')->sum('amount');
             $netPaid = $totalPaid - $totalRefunded;
@@ -880,7 +879,6 @@ class SewingOrderController extends Controller
             $sewing_order->discount_amount = $newDiscount;
             $sewing_order->save();
 
-            // Recalculate payment status
             $this->updateSewingOrderPaymentStatus($sewing_order);
 
             DB::commit();

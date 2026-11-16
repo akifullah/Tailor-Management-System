@@ -282,6 +282,7 @@ class PaymentController extends Controller
         }
     }
 
+
     /**
      * Delete a payment record (for mistaken entries)
      */
@@ -289,7 +290,6 @@ class PaymentController extends Controller
     {
         DB::beginTransaction();
         try {
-            // Check if this payment has any refunds linked to it
             $linkedRefunds = Payment::where('refund_for_payment_id', $payment->id)
                 ->where('type', 'refund')
                 ->count();
@@ -304,7 +304,6 @@ class PaymentController extends Controller
             $payable = $payment->payable;
             $payment->delete();
 
-            // Recalculate payment status for the parent order
             if ($payable instanceof SewingOrder) {
                 $totalPaid = $payable->payments()->where('type', 'payment')->sum('amount');
                 $totalRefunded = $payable->payments()->where('type', 'refund')->sum('amount');
