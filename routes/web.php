@@ -68,6 +68,7 @@ Route::middleware(["auth"])->group(function () {
     // MEASUREMENTS - Require manage-measurements permission
     Route::middleware(['permission:manage-measurements'])->group(function () {
         Route::resource("naap", MeasurementsController::class);
+        Route::get('measurements/{measurement}/print', [MeasurementController::class, 'print'])->name('measurements.print');
         Route::resource('measurements', MeasurementController::class);
         Route::get('measurements/create/{customer?}', [MeasurementController::class, 'create'])
             ->name('measurements.create.withCustomer');

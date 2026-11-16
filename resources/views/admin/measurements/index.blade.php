@@ -87,6 +87,11 @@
                                                 data-bs-original-title="Edit">
                                                 <i class="mdi mdi-pencil-outline fs-14 text-primary"></i>
                                             </a>
+                                            <a href="{{ route('measurements.print', $m) }}" target="_blank"
+                                                class="btn btn-sm bg-info-subtle" data-bs-toggle="tooltip"
+                                                data-bs-original-title="Print Measurement" title="Print Measurement">
+                                                <i class="mdi mdi-printer fs-14 text-info"></i>
+                                            </a>
                                             <form action="{{ route('measurements.destroy', $m) }}" method="POST"
                                                 class="d-inline">
                                                 @csrf @method('DELETE')

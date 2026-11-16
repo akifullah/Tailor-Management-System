@@ -370,4 +370,32 @@ class MeasurementController extends Controller
         $measurement->delete();
         return redirect()->back()->with('success', 'Measurement deleted.');
     }
+
+    /**
+     * Printable measurement sheet for one saved measurement (Measurements list > print button).
+     * Same sheet as the one printed from a sewing order item, without the order details.
+     */
+    public function print(Measurement $measurement)
+    {
+        $measurement->load('customer');
+
+        $data = $measurement->data;
+        if (is_string($data)) {
+            $data = json_decode($data, true);
+        }
+        $style = $measurement->style;
+        if (is_string($style)) {
+            $style = json_decode($style, true);
+        }
+
+        $record = $measurement;
+        $measurement = [
+            'type' => $record->type,
+            'data' => is_array($data) ? $data : null,
+            'style' => is_array($style) && $style ? $style : null,
+            'notes' => $record->notes,
+        ];
+
+        return view('admin.measurements.print', compact('record', 'measurement'));
+    }
 }
