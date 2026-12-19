@@ -53,6 +53,9 @@ Route::middleware(["auth"])->group(function () {
         return view('admin.index');
     })->name("dashboard");
 
+    // Header search: customers, measurements, orders, sewing orders (each needs its own permission).
+    Route::get('/search', [\App\Http\Controllers\SearchController::class, 'index'])->name('global.search');
+
     // USERS - Require manage-users permission
     // Route::middleware(['permission:manage-users'])->group(function () {
         Route::resource('users', UserController::class);

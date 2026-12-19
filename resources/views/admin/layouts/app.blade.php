@@ -30,13 +30,13 @@
 
     <!-- Dark Gold Theme -->
     <link href="{{ asset('assets/css/theme-dark-gold.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/css/theme-glass.css') }}?v=20261219" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/css/theme-glass.css') }}?v=20261219c" rel="stylesheet" type="text/css" />
     <meta name="theme-color" content="#eef1f6">
 
     <!-- Icons -->
     <link href="{{ asset('assets/css/icons.min.css') }}" rel="stylesheet" type="text/css" />
 
-    <script src="{{ asset('assets/js/head.js') }}?v=20261219"></script>
+    <script src="{{ asset('assets/js/head.js') }}?v=20261219c"></script>
     <style>
         td {
             background-color: transparent !important;
@@ -87,13 +87,22 @@ https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/jameel-noori.min.css
                         </li>
                     </ul>
 
+                    {{-- Header search: customers, measurements, orders, sewing orders --}}
+                    <div class="zeb-search" id="zebSearch" data-url="{{ route('global.search') }}" role="search">
+                        <i data-feather="search" class="zeb-search-icon"></i>
+                        <input type="search" class="zeb-search-input" placeholder="Search name, phone, order number" autocomplete="off"
+                            aria-label="Search customers, measurements and orders" aria-expanded="false" aria-controls="zebSearchPanel">
+                        <div class="zeb-search-panel" id="zebSearchPanel" hidden></div>
+                    </div>
+
                     <ul class="list-unstyled topnav-menu mb-0 d-flex align-items-center">
 
                         <!-- Light/Dark Mode Button Themes -->
                         <li class="d-flex">
-                            <button type="button" class="btn nav-link" id="light-dark-mode" title="Switch white / black" aria-label="Switch white / black">
+                            <button type="button" class="btn nav-link" id="light-dark-mode" title="Colours" aria-label="Colours">
                                 <i data-feather="moon" class="align-middle dark-mode"></i>
                                 <i data-feather="sun" class="align-middle light-mode"></i>
+                                <span class="zeb-auto-dot" aria-hidden="true">A</span>
                             </button>
                         </li>
 
@@ -545,6 +554,7 @@ https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/jameel-noori.min.css
         });
     </script>
 
+    <script src="{{ asset('assets/js/zeb-search.js') }}?v=20261219c"></script>
     @yield('js')
 
 

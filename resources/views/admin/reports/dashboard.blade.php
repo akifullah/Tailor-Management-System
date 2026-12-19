@@ -9,47 +9,61 @@
 
 
         <!-- Stats Cards -->
-        <div class="row align-items-stretch mb-3">
-            <div class="col-md-2">
-                <div class="card h-100">
+        <div class="row g-3 align-items-stretch mb-4">
+            <div class="col-6 col-md-4 col-xl">
+                <div class="card zeb-stat zeb-tone-gold h-100">
                     <div class="card-body">
-                        <h5>Total Products</h5>
-                        <h2 class="text-primary">{{ $stats['total_products'] }}</h2>
+                        <div class="zeb-stat-head">
+                            <span class="zeb-stat-label">Total products</span>
+                            <span class="zeb-stat-chip"><i class="mdi mdi-package-variant"></i></span>
+                        </div>
+                        <div class="zeb-stat-value">{{ $stats['total_products'] }}</div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-2">
-                <div class="card h-100">
+            <div class="col-6 col-md-4 col-xl">
+                <div class="card zeb-stat zeb-tone-blue h-100">
                     <div class="card-body">
-                        <h5>Total Customers</h5>
-                        <h2 class="text-info">{{ $stats['total_customers'] }}</h2>
+                        <div class="zeb-stat-head">
+                            <span class="zeb-stat-label">Total customers</span>
+                            <span class="zeb-stat-chip"><i class="mdi mdi-account-group"></i></span>
+                        </div>
+                        <div class="zeb-stat-value">{{ $stats['total_customers'] }}</div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-2">
-                <div class="card h-100">
+            <div class="col-6 col-md-4 col-xl">
+                <div class="card zeb-stat zeb-tone-green h-100">
                     <div class="card-body">
-                        <h5>Today's Orders</h5>
-                        <h2 class="text-success">{{ $stats['today_orders'] }}</h2>
-                        <small class="text-muted">Revenue: Rs {{ number_format($stats['today_revenue'], 2) }}</small>
+                        <div class="zeb-stat-head">
+                            <span class="zeb-stat-label">Today's orders</span>
+                            <span class="zeb-stat-chip"><i class="mdi mdi-cart-outline"></i></span>
+                        </div>
+                        <div class="zeb-stat-value">{{ $stats['today_orders'] }}</div>
+                        <div class="zeb-stat-sub">Revenue: Rs {{ number_format($stats['today_revenue'], 2) }}</div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-2">
-                <div class="card h-100">
+            <div class="col-6 col-md-4 col-xl">
+                <div class="card zeb-stat zeb-tone-amber h-100">
                     <div class="card-body">
-                        <h5>Total Revenue</h5>
-                        <h2 class="text-warning">Rs {{ number_format($stats['total_revenue'], 2) }}</h2>
+                        <div class="zeb-stat-head">
+                            <span class="zeb-stat-label">Total revenue</span>
+                            <span class="zeb-stat-chip"><i class="mdi mdi-cash-multiple"></i></span>
+                        </div>
+                        <div class="zeb-stat-value">Rs {{ number_format($stats['total_revenue'], 2) }}</div>
                     </div>
                 </div>
             </div>
-            <!-- Expense Statistics -->
-            <div class="col-md-2">
-                <div class="card h-100 border-danger">
+            <div class="col-12 col-md-4 col-xl">
+                <div class="card zeb-stat zeb-tone-red h-100">
                     <div class="card-body">
-                        <h5>Total Expenses</h5>
-                        <h2 class="text-danger">Rs {{ number_format($stats['total_expenses'], 2) }}</h2>
-                        <small class="text-muted">Today: Rs {{ number_format($stats['today_expenses'], 2) }}</small>
+                        <div class="zeb-stat-head">
+                            <span class="zeb-stat-label">Total expenses</span>
+                            <span class="zeb-stat-chip"><i class="mdi mdi-trending-down"></i></span>
+                        </div>
+                        <div class="zeb-stat-value">Rs {{ number_format($stats['total_expenses'], 2) }}</div>
+                        <div class="zeb-stat-sub">Today: Rs {{ number_format($stats['today_expenses'], 2) }}</div>
                     </div>
                 </div>
             </div>
@@ -60,48 +74,58 @@
 
 
             <!-- Transaction Statistics -->
-            <div class="row align-items-stretch mb-3">
+            <div class="row g-3 align-items-stretch mb-3">
                 <div class="col-md-12">
-                    <h5 class="mb-3">Transaction Overview</h5>
+                    <h5 class="mb-0">Transaction Overview</h5>
                 </div>
-                <div class="col-md-3">
-                    <div class="card border-success h-100">
-                        <div class="card-body">
-                            <h6>Total Paid (Orders)</h6>
-                            <h4 class="text-success">Rs {{ number_format($stats['total_paid'], 2) }}</h4>
-                            <small class="text-muted">Today: Rs
-                                {{ number_format($stats['today_payments_received'], 2) }}</small>
+            <div class="col-6 col-xl-3">
+                <div class="card zeb-stat zeb-tone-green h-100">
+                    <div class="card-body">
+                        <div class="zeb-stat-head">
+                            <span class="zeb-stat-label">Total paid (orders)</span>
+                            <span class="zeb-stat-chip"><i class="mdi mdi-check-circle-outline"></i></span>
                         </div>
+                        <div class="zeb-stat-value">Rs {{ number_format($stats['total_paid'], 2) }}</div>
+                        <div class="zeb-stat-sub">Today: Rs {{ number_format($stats['today_payments_received'], 2) }}</div>
                     </div>
                 </div>
-                <div class="col-md-3">
-                    <div class="card border-warning h-100">
-                        <div class="card-body">
-                            <h6>Pending Amount</h6>
-                            <h4 class="text-warning">Rs {{ number_format($stats['total_pending'], 2) }}</h4>
-                            <small class="text-muted">{{ $stats['pending_orders'] }} pending orders</small>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="card zeb-stat zeb-tone-amber h-100">
+                    <div class="card-body">
+                        <div class="zeb-stat-head">
+                            <span class="zeb-stat-label">Pending amount</span>
+                            <span class="zeb-stat-chip"><i class="mdi mdi-clock-outline"></i></span>
                         </div>
+                        <div class="zeb-stat-value">Rs {{ number_format($stats['total_pending'], 2) }}</div>
+                        <div class="zeb-stat-sub">{{ $stats['pending_orders'] }} pending orders</div>
                     </div>
                 </div>
-                <div class="col-md-3">
-                    <div class="card border-info h-100">
-                        <div class="card-body">
-                            <h6>Completed Orders</h6>
-                            <h4 class="text-info">{{ $stats['completed_orders'] }}</h4>
-                            <small class="text-muted">Out of {{ $stats['total_orders'] }} total</small>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="card zeb-stat zeb-tone-blue h-100">
+                    <div class="card-body">
+                        <div class="zeb-stat-head">
+                            <span class="zeb-stat-label">Completed orders</span>
+                            <span class="zeb-stat-chip"><i class="mdi mdi-cart-outline"></i></span>
                         </div>
+                        <div class="zeb-stat-value">{{ $stats['completed_orders'] }}</div>
+                        <div class="zeb-stat-sub">Out of {{ $stats['total_orders'] }} total</div>
                     </div>
                 </div>
-                <div class="col-md-3">
-                    <div class="card border-primary h-100">
-                        <div class="card-body">
-                            <h6>Purchase Payments</h6>
-                            <h4 class="text-primary">Rs {{ number_format($stats['total_purchase_paid'], 2) }}</h4>
-                            <small class="text-muted">Pending: Rs
-                                {{ number_format($stats['total_purchase_pending'], 2) }}</small>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="card zeb-stat zeb-tone-gold h-100">
+                    <div class="card-body">
+                        <div class="zeb-stat-head">
+                            <span class="zeb-stat-label">Purchase payments</span>
+                            <span class="zeb-stat-chip"><i class="mdi mdi-truck-outline"></i></span>
                         </div>
+                        <div class="zeb-stat-value">Rs {{ number_format($stats['total_purchase_paid'], 2) }}</div>
+                        <div class="zeb-stat-sub">Pending: Rs {{ number_format($stats['total_purchase_pending'], 2) }}</div>
                     </div>
                 </div>
+            </div>
             </div>
             <div class="row">
                 <div class="col-lg-6 mb-3">
@@ -256,11 +280,14 @@
             </div>
 
             <div class="col-md-3 mb-3">
-                <div class="card ">
+                <div class="card zeb-stat zeb-tone-gold">
                     <div class="card-body">
-                        <h5>Total Sewing Orders</h5>
-                        <h2 class="text-primary">{{ $stats['total_sewing_orders'] }}</h2>
-                        <small class="text-muted">Today: {{ $stats['today_sewing_orders'] }}</small>
+                        <div class="zeb-stat-head">
+                            <span class="zeb-stat-label">Total sewing orders</span>
+                            <span class="zeb-stat-chip"><i class="mdi mdi-content-cut"></i></span>
+                        </div>
+                        <div class="zeb-stat-value">{{ $stats['total_sewing_orders'] }}</div>
+                        <div class="zeb-stat-sub">Today: {{ $stats['today_sewing_orders'] }}</div>
                     </div>
                 </div>
             </div>
@@ -372,7 +399,7 @@
                     <div class="col-12">
                         <div class="card border-warning h-100">
                             <div class="card-header bg-warning-subtle">
-                                <h5 class="mb-0">⚠️ Low Stock Products</h5>
+                                <h5 class="mb-0"><i class="mdi mdi-alert-outline text-warning me-1"></i>Low Stock Products</h5>
                             </div>
                             <div class="card-body">
                                 <div class="table-responsive">
