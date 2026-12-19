@@ -25,8 +25,8 @@
                             <tr>
                                 <td>{{ $p->created_at->format('Y-m-d H:i') }}</td>
                                 <td>{{ $p->product->title ?? '-' }}</td>
-                                <td>{{ number_format($p->quantity_meters,2) }}</td>
-                                <td>{{ number_format($p->price_per_meter,2) }}</td>
+                                <td>{{ zeb_money($p->quantity_meters) }}</td>
+                                <td>{{ zeb_money($p->price_per_meter) }}</td>
                                 <td>{{ $p->reference_number }}</td>
                                 <td>{{ $p->notes }}</td>
                             </tr>

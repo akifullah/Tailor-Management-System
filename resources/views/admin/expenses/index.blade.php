@@ -35,7 +35,7 @@
                                             <td>{{ \Carbon\Carbon::parse($expense->date)->format('d M, Y h:i A') }}</td>
                                             <td>{{ $expense->title }}</td>
                                             <td>{{ $expense->category ?? '-' }}</td>
-                                            <td>{{ number_format($expense->amount, 2) }}</td>
+                                            <td>{{ zeb_money($expense->amount) }}</td>
                                             <td>{{ $expense->user->name ?? 'Unknown' }}</td>
                                             <td>
                                                 <a href="{{ route('expenses.edit', $expense->id) }}"

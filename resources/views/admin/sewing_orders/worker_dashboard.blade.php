@@ -22,7 +22,7 @@
                     <div class="card-body">
                         <h5>Total Assigned</h5>
                         <h2 class="text-primary">{{ $stats['total_assigned'] }}</h2>
-                        {{-- <small class="text-muted">Total Value: Rs {{ number_format($stats['total_value'], 2) }}</small> --}}
+                        {{-- <small class="text-muted">Total Value: Rs {{ zeb_money($stats['total_value']) }}</small> --}}
                     </div>
                 </div>
             </div>
@@ -39,7 +39,7 @@
                     <div class="card-body">
                         <h5>In Progress</h5>
                         <h2 class="text-warning">{{ $stats['in_progress'] }}</h2>
-                        {{-- <small class="text-muted">Value: Rs {{ number_format($stats['in_progress_value'], 2) }}</small> --}}
+                        {{-- <small class="text-muted">Value: Rs {{ zeb_money($stats['in_progress_value']) }}</small> --}}
                     </div>
                 </div>
             </div>
@@ -48,7 +48,7 @@
                     <div class="card-body">
                         <h5>Completed</h5>
                         <h2 class="text-success">{{ $stats['completed'] }}</h2>
-                        {{-- <small class="text-muted">Value: Rs {{ number_format($stats['completed_value'], 2) }}</small> --}}
+                        {{-- <small class="text-muted">Value: Rs {{ zeb_money($stats['completed_value']) }}</small> --}}
                     </div>
                 </div>
             </div>
@@ -59,7 +59,7 @@
                 <div class="card h-100 border-success">
                     <div class="card-body">
                         <h6>Amount For Completed Items</h6>
-                        <h3 class="text-success">Rs {{ number_format($stats['completed_amount'] ?? 0, 2) }}</h3>
+                        <h3 class="text-success">Rs {{ zeb_money($stats['completed_amount'] ?? 0) }}</h3>
                     </div>
                 </div>
             </div>
@@ -67,7 +67,7 @@
                 <div class="card h-100 border-success">
                     <div class="card-body">
                         <h6>Total Paid To Me</h6>
-                        <h3 class="text-success">Rs {{ number_format($stats['paid_amount'] ?? 0, 2) }}</h3>
+                        <h3 class="text-success">Rs {{ zeb_money($stats['paid_amount'] ?? 0) }}</h3>
                     </div>
                 </div>
             </div>
@@ -75,7 +75,7 @@
                 <div class="card h-100 border-warning">
                     <div class="card-body">
                         <h6>Remaining (Completed - Paid)</h6>
-                        <h3 class="text-warning">Rs {{ number_format($stats['remaining_amount'] ?? 0, 2) }}</h3>
+                        <h3 class="text-warning">Rs {{ zeb_money($stats['remaining_amount'] ?? 0) }}</h3>
                     </div>
                 </div>
             </div>
@@ -189,9 +189,9 @@
                                                 $workerPivot = $item->workers->first()?->pivot;
                                                 $workerCost = $workerPivot->worker_cost ?? 0;
                                             @endphp
-                                            <td>Rs {{ number_format($workerCost, 2) }}</td>
+                                            <td>Rs {{ zeb_money($workerCost) }}</td>
                                             <td>{{ $item->qty }}</td>
-                                            <td>Rs {{ number_format($workerCost * $item->qty, 2) }}</td>
+                                            <td>Rs {{ zeb_money($workerCost * $item->qty) }}</td>
                                             <td>
                                                 @php
                                                     // Get the worker's individual status from pivot table

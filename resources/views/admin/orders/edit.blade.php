@@ -233,7 +233,7 @@
             });
             // place grand total if present
             let gt = document.getElementById('grandTotal');
-            if (gt) gt.textContent = grandTotal.toFixed(2);
+            if (gt) gt.textContent = zebMoney(grandTotal);
         }
 
         function checkAllQuantities() {

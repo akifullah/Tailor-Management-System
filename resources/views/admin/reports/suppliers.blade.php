@@ -51,8 +51,8 @@
                                     <td>{{ $supplier['name'] }}</td>
                                     <td>{{ $supplier['phone'] ?? 'N/A' }}</td>
                                     <td>{{ $supplier['total_products'] }}</td>
-                                    <td>{{ number_format($supplier['total_stock_meters'], 2) }}</td>
-                                    <td>{{ number_format($supplier['total_stock_value'], 2) }}</td>
+                                    <td>{{ zeb_money($supplier['total_stock_meters']) }}</td>
+                                    <td>{{ zeb_money($supplier['total_stock_value']) }}</td>
                                     <td>
                                         <a href="{{ route('reports.suppliers.ledger', $supplier['id']) }}" class="btn btn-primary btn-sm">View Purchases</a>
                                     </td>

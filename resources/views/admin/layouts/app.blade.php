@@ -30,13 +30,14 @@
 
     <!-- Dark Gold Theme -->
     <link href="{{ asset('assets/css/theme-dark-gold.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/css/theme-glass.css') }}?v=20261219c" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/css/theme-glass.css') }}?v=20261219d" rel="stylesheet" type="text/css" />
     <meta name="theme-color" content="#eef1f6">
 
     <!-- Icons -->
     <link href="{{ asset('assets/css/icons.min.css') }}" rel="stylesheet" type="text/css" />
 
-    <script src="{{ asset('assets/js/head.js') }}?v=20261219c"></script>
+    <script src="{{ asset('assets/js/head.js') }}?v=20261219d"></script>
+    <script>/* Amounts on screen: no ".00"; real decimals stay. */window.zebMoney=function(v){var n=Math.round((parseFloat(v)||0)*100)/100;return n%1===0?String(n):n.toFixed(2);};</script>
     <style>
         td {
             background-color: transparent !important;
@@ -554,7 +555,7 @@ https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/jameel-noori.min.css
         });
     </script>
 
-    <script src="{{ asset('assets/js/zeb-search.js') }}?v=20261219c"></script>
+    <script src="{{ asset('assets/js/zeb-search.js') }}?v=20261219d"></script>
     @yield('js')
 
 

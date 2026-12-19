@@ -149,9 +149,9 @@
                                     <tr
                                         style="background-color: {{ $item->status == 'cancelled' ? 'rgba(255, 0, 0, 0.1)' : '' }} ;">
                                         <td>{{ $item->product_name }}</td>
-                                        <td>Rs {{ number_format($item->sewing_price, 2) }}</td>
+                                        <td>Rs {{ zeb_money($item->sewing_price) }}</td>
                                         <td>{{ $item->qty }}</td>
-                                        <td>Rs {{ number_format($item->total_price, 2) }}</td>
+                                        <td>Rs {{ zeb_money($item->total_price) }}</td>
                                         <td>
                                             @if ($item->workers->count() > 0)
                                                 @foreach ($item->workers as $worker)
@@ -233,7 +233,7 @@
                                 @endforeach
                                 <tr>
                                     <td colspan="3" class="text-end"><strong>Grand Total:</strong></td>
-                                    <td><strong>Rs {{ number_format($sewingOrder->total_amount, 2) }}</strong></td>
+                                    <td><strong>Rs {{ zeb_money($sewingOrder->total_amount) }}</strong></td>
                                     <td colspan="3"></td>
                                 </tr>
                             </tbody>
@@ -277,11 +277,11 @@
                         <div class="col-md-3 col-lg-2 mb-2">
                             <strong>Total Amount:</strong><br>
                             <span class="fs-16 fw-semibold">Rs
-                                {{ number_format($sewingOrder->total_amount, 2) }}</span>
+                                {{ zeb_money($sewingOrder->total_amount) }}</span>
                         </div>
                         <div class="col-md-3 col-lg-2 mb-2">
                             <strong>Total Paid:</strong><br>
-                            <span class="fs-16 fw-semibold text-success">Rs {{ number_format($netPaid, 2) }}</span>
+                            <span class="fs-16 fw-semibold text-success">Rs {{ zeb_money($netPaid) }}</span>
                         </div>
                         <div class="col-md-3 col-lg-2 mb-2">
                             <strong>Total Discount:</strong>
@@ -289,18 +289,18 @@
                                 Add Discount
                             </button>
                             <br>
-                            <span class="fs-16 fw-semibold text-info" id="discountDisplay">Rs {{ number_format($totalDiscount ?? 0, 2) }}</span>
+                            <span class="fs-16 fw-semibold text-info" id="discountDisplay">Rs {{ zeb_money($totalDiscount ?? 0) }}</span>
                         </div>
                          <div class="col-md-3 col-lg-2 mb-2">
                             <strong>Remaining:</strong><br>
                             <span class="fs-16 fw-semibold text-{{ $remaining > 0 ? 'warning' : 'success' }}">
-                                Rs {{ number_format($remaining, 2) }}
+                                Rs {{ zeb_money($remaining) }}
                             </span>
                         </div>
                         <div class="col-md-3 col-lg-2 mb-2">
                             <strong>Total Refunded:</strong><br>
                             <span class="fs-16 fw-semibold text-danger">Rs
-                                {{ number_format($totalRefunded, 2) }}</span>
+                                {{ zeb_money($totalRefunded) }}</span>
                         </div>
                        
                     </div>
@@ -342,11 +342,11 @@
                                                     <td>
                                                         @if ($payment->type === 'refund')
                                                             <span class="text-danger">
-                                                                - Rs {{ number_format($payment->amount, 2) }}
+                                                                - Rs {{ zeb_money($payment->amount) }}
                                                             </span>
                                                         @else
                                                             <strong>Rs
-                                                                {{ number_format($payment->amount, 2) }}</strong>
+                                                                {{ zeb_money($payment->amount) }}</strong>
                                                         @endif
                                                     </td>
                                                     <td>
@@ -405,28 +405,28 @@
                                             <tr>
                                                 <th colspan="1" class="text-end">Total Paid:</th>
                                                 <th colspan="5">
-                                                    <h5 class="text-success fw-bold mb-0">Rs {{ number_format($totalPaid ?? 0, 2) }}</h5>
+                                                    <h5 class="text-success fw-bold mb-0">Rs {{ zeb_money($totalPaid ?? 0) }}</h5>
                                                 </th>
                                             </tr>
 
                                             <tr>
                                                 <th colspan="1" class="text-end">Total Discount:</th>
                                                 <th colspan="5">
-                                                    <h5 class="text-info fw-bold mb-0">Rs {{ number_format($totalDiscount ?? 0, 2) }}</h5>
+                                                    <h5 class="text-info fw-bold mb-0">Rs {{ zeb_money($totalDiscount ?? 0) }}</h5>
                                                 </th>
                                             </tr>
 
                                             <tr>
                                                 <th colspan="1" class="text-end">Total Refunded:</th>
                                                 <th colspan="5">
-                                                    <h5 class="text-danger fw-bold mb-0">-{{ number_format($totalRefunded ?? 0, 2) }}</h5>
+                                                    <h5 class="text-danger fw-bold mb-0">-{{ zeb_money($totalRefunded ?? 0) }}</h5>
                                                 </th>
                                             </tr>
 
                                             <tr>
                                                 <th colspan="1" class="text-end">Total Net Paid:</th>
                                                 <th colspan="5">
-                                                    <h5 class="text-success fw-bold mb-0">{{ number_format($netPaid, 2) }}</h5>
+                                                    <h5 class="text-success fw-bold mb-0">{{ zeb_money($netPaid) }}</h5>
                                                 </th>
                                             </tr>
 
@@ -484,7 +484,7 @@
                                 <button type="button" class="btn btn-outline-secondary"
                                     onclick="setMaxAmount()">Max</button>
                             </div>
-                            <small class="text-muted">Remaining: Rs <span id="remainingAmount">{{ number_format($remaining, 2) }}</span></small>
+                            <small class="text-muted">Remaining: Rs <span id="remainingAmount">{{ zeb_money($remaining) }}</span></small>
                         </div>
 
 
@@ -558,7 +558,7 @@
                                     onclick="setMaxRefund()">Max</button>
                             </div>
                             <small class="text-muted">Refundable: Rs <span
-                                    id="refundableAmount">{{ number_format($maxRefund, 2) }}</span></small>
+                                    id="refundableAmount">{{ zeb_money($maxRefund) }}</span></small>
                         </div>
 
                         <div class="mb-3">
@@ -624,19 +624,19 @@
                                     {{-- <div class="mb-3">
                                         <label class="form-label">Payment Amount</label>
                                         <input type="text" class="form-control"
-                                            value="Rs {{ number_format($payment->amount, 2) }}" readonly>
+                                            value="Rs {{ zeb_money($payment->amount) }}" readonly>
                                     </div>
                                     <div class="mb-3">
                                         <label class="form-label">Already Refunded</label>
                                         <input type="text" class="form-control"
-                                            value="Rs {{ number_format($alreadyRefunded, 2) }}" readonly>
+                                            value="Rs {{ zeb_money($alreadyRefunded) }}" readonly>
                                     </div>
                                     <div class="mb-3">
                                         <label class="form-label">Available to Refund <span
                                                 class="text-danger">*</span></label>
                                         <input type="text" class="form-control"
                                             id="availableRefund{{ $payment->id }}"
-                                            value="Rs {{ number_format($availableToRefund, 2) }}" readonly>
+                                            value="Rs {{ zeb_money($availableToRefund) }}" readonly>
                                     </div> --}}
                                     <div class="mb-3">
                                         <label class="form-label">Refund Amount (Rs) <span
@@ -689,7 +689,7 @@
                     <div class="modal-body">
                         <div class="mb-3">
                             <label class="form-label">Total Amount</label>
-                            <input type="text" class="form-control" value="Rs {{ number_format($sewingOrder->total_amount, 2) }}" readonly>
+                            <input type="text" class="form-control" value="Rs {{ zeb_money($sewingOrder->total_amount) }}" readonly>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Discount Amount (Rs) <span class="text-danger">*</span></label>

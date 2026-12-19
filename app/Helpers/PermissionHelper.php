@@ -47,3 +47,16 @@ if (!function_exists('getFirstAccessibleRoute')) {
         return route('reports.dashboard');
     }
 }
+
+if (!function_exists('zeb_money')) {
+    /**
+     * Amount for the screen: thousands separators, and decimals only when the value has them
+     * ("1,250" not "1,250.00"; "1,250.50" stays). Never rounds a real fraction away.
+     */
+    function zeb_money($value): string
+    {
+        $n = round((float) $value, 2);
+
+        return number_format($n, floor($n) == $n ? 0 : 2);
+    }
+}

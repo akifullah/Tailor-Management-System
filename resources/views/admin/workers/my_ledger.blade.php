@@ -64,7 +64,7 @@
                 <div class="card border-success h-100">
                     <div class="card-body">
                         <h5>Total Paid To Me</h5>
-                        <h2 class="text-success">Rs {{ number_format($summary['paid'] ?? 0, 2) }}</h2>
+                        <h2 class="text-success">Rs {{ zeb_money($summary['paid'] ?? 0) }}</h2>
                     </div>
                 </div>
             </div>
@@ -75,7 +75,7 @@
                 <div class="card border-success h-100">
                     <div class="card-body">
                         <h6 class="mb-1">Amount For Completed Items</h6>
-                        <h3 class="mb-0 text-success">Rs {{ number_format($summary['completed_amount'] ?? 0, 2) }}</h3>
+                        <h3 class="mb-0 text-success">Rs {{ zeb_money($summary['completed_amount'] ?? 0) }}</h3>
                     </div>
                 </div>
             </div>
@@ -83,7 +83,7 @@
                 <div class="card border-warning h-100">
                     <div class="card-body">
                         <h6 class="mb-1">Remaining (Completed - Paid)</h6>
-                        <h3 class="mb-0 text-warning">Rs {{ number_format(($summary['remaining'] ?? 0), 2) }}</h3>
+                        <h3 class="mb-0 text-warning">Rs {{ zeb_money(($summary['remaining'] ?? 0)) }}</h3>
                     </div>
                 </div>
             </div>
@@ -115,7 +115,7 @@
                                         <td>{{ $item->product_name }}</td>
                                         <td>{{ ucfirst(str_replace('_', ' ', $item->pivot->status ?? 'pending')) }}</td>
                                         <td>{{ $item->qty }}</td>
-                                        <td>Rs {{ number_format(($item->pivot->worker_cost ?? 0) * $item->qty, 2) }}</td>
+                                        <td>Rs {{ zeb_money(($item->pivot->worker_cost ?? 0) * $item->qty) }}</td>
                                     </tr>
                                 @empty
                                     <tr>
@@ -145,7 +145,7 @@
                                 @forelse ($payments as $payment)
                                     <tr>
                                         <td>{{ optional($payment->payment_date)->format('Y-m-d H:i') }}</td>
-                                        <td>Rs {{ number_format($payment->amount, 2) }}</td>
+                                        <td>Rs {{ zeb_money($payment->amount) }}</td>
                                         <td>{{ ucfirst(str_replace('_', ' ', $payment->payment_method)) }}</td>
                                         <td>{{ $payment->notes ?? '-' }}</td>
                                     </tr>

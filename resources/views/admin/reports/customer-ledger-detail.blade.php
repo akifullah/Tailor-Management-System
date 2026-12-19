@@ -32,14 +32,14 @@
                         <tr>
                             <td>{{ $order->order_number }}</td>
                             <td>{{ $order->order_date }}</td>
-                            <td>{{ number_format($order->total_amount,2) }}</td>
-                            <td>{{ $order->payment_status ==='partial' ? number_format($order->partial_amount,2) : number_format($order->total_amount,2) }}</td>
-                            <td>{{ $order->payment_status ==='partial' ? number_format($order->remaining_amount,2) : '0.00' }}</td>
+                            <td>{{ zeb_money($order->total_amount) }}</td>
+                            <td>{{ $order->payment_status ==='partial' ? zeb_money($order->partial_amount) : zeb_money($order->total_amount) }}</td>
+                            <td>{{ $order->payment_status ==='partial' ? zeb_money($order->remaining_amount) : '0.00' }}</td>
                             <td>{{ ucfirst($order->payment_status) }}</td>
                             <td>
                               <ul class="mb-0">
                                 @foreach($order->items as $item)
-                                <li>{{ $item->product->title }}: {{ $item->quantity_meters }}m × {{ number_format($item->sell_price,2) }} = {{ number_format($item->total_price,2) }}</li>
+                                <li>{{ $item->product->title }}: {{ $item->quantity_meters }}m × {{ zeb_money($item->sell_price) }} = {{ zeb_money($item->total_price) }}</li>
                                 @endforeach
                               </ul>
                             </td>

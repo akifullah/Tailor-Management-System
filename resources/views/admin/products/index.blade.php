@@ -68,9 +68,9 @@
                                         <td>{{ $product->brand->name ?? '' }}</td>
                                         <td>{{ $product->category->name ?? '' }}</td>
                                         <td>{{ $product->supplier->name ?? '' }}</td>
-                                        <td>{{ $product->purchase_price }}</td>
-                                        <td>{{ $product->sell_price }}</td>
-                                        <td>{{ $product->available_meters }}</td>
+                                        <td>{{ zeb_money($product->purchase_price) }}</td>
+                                        <td>{{ zeb_money($product->sell_price) }}</td>
+                                        <td>{{ zeb_money($product->available_meters) }}</td>
                                         <td>{{ $product->barcode }}</td>
                                         <td>
                                             <a href="{{ route('products.edit', $product) }}"

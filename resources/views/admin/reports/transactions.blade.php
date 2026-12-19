@@ -70,7 +70,7 @@
                 <div class="card h-100">
                     <div class="card-body">
                         <h6>Total Amount</h6>
-                        <h4 class="text-primary">Rs {{ number_format($summary['total_amount'] ?? 0, 2) }}</h4>
+                        <h4 class="text-primary">Rs {{ zeb_money($summary['total_amount'] ?? 0) }}</h4>
                     </div>
                 </div>
             </div>
@@ -78,7 +78,7 @@
                 <div class="card border-success h-100">
                     <div class="card-body">
                         <h6>Order Payments (Received)</h6>
-                        <h4 class="text-success">Rs {{ number_format($summary['orders_payments'] ?? 0, 2) }}</h4>
+                        <h4 class="text-success">Rs {{ zeb_money($summary['orders_payments'] ?? 0) }}</h4>
                     </div>
                 </div>
             </div>
@@ -86,7 +86,7 @@
                 <div class="card border-success h-100">
                     <div class="card-body">
                         <h6>Sewing Payments (Received)</h6>
-                        <h4 class="text-success">Rs {{ number_format($summary['sewing_orders_payments'] ?? 0, 2) }}</h4>
+                        <h4 class="text-success">Rs {{ zeb_money($summary['sewing_orders_payments'] ?? 0) }}</h4>
                     </div>
                 </div>
             </div>
@@ -94,7 +94,7 @@
                 <div class="card border-warning h-100">
                     <div class="card-body">
                         <h6>Total Refunds</h6>
-                        <h4 class="text-warning">Rs {{ number_format($summary['total_refunds'] ?? 0, 2) }}</h4>
+                        <h4 class="text-warning">Rs {{ zeb_money($summary['total_refunds'] ?? 0) }}</h4>
                     </div>
                 </div>
             </div>
@@ -102,7 +102,7 @@
                 <div class="card border-info h-100">
                     <div class="card-body">
                         <h6>Purchase Payments (Made)</h6>
-                        <h4 class="text-info">Rs {{ number_format($summary['purchases_payments'] ?? 0, 2) }}</h4>
+                        <h4 class="text-info">Rs {{ zeb_money($summary['purchases_payments'] ?? 0) }}</h4>
                     </div>
                 </div>
             </div>
@@ -110,7 +110,7 @@
                 <div class="card border-info h-100">
                     <div class="card-body">
                         <h6>Worker Payment (Expense)</h6>
-                        <h4 class="text-warning">Rs {{ number_format($summary['worker_payments'] ?? 0, 2) }}</h4>
+                        <h4 class="text-warning">Rs {{ zeb_money($summary['worker_payments'] ?? 0) }}</h4>
                     </div>
                 </div>
             </div>
@@ -118,7 +118,7 @@
                 <div class="card border-info h-100">
                     <div class="card-body">
                         <h6>Total Expenses</h6>
-                        <h4 class="text-danger">Rs {{ number_format($summary['expenses'] ?? 0, 2) }}</h4>
+                        <h4 class="text-danger">Rs {{ zeb_money($summary['expenses'] ?? 0) }}</h4>
                     </div>
                 </div>
             </div>
@@ -140,7 +140,7 @@
                                             <div class="card-body p-2">
                                                 <small
                                                     class="text-muted">{{ ucfirst(str_replace('_', ' ', $method)) }}</small>
-                                                <h6 class="mb-0">Rs {{ number_format($amount, 2) }}</h6>
+                                                <h6 class="mb-0">Rs {{ zeb_money($amount) }}</h6>
                                             </div>
                                         </div>
                                     </div>
@@ -225,8 +225,8 @@
                                                 $orderRemaining = max(0, $order?->total_amount - $orderTotalPaid);
                                             @endphp --}}
                                             {{-- <br><small class="text-muted">Total: Rs
-                                                {{ number_format($order?->total_amount, 2) }} |
-                                                Remaining: Rs {{ number_format($orderRemaining, 2) }}</small>
+                                                {{ zeb_money($order?->total_amount) }} |
+                                                Remaining: Rs {{ zeb_money($orderRemaining) }}</small>
                                                  --}}
                                         @elseif($transaction->payable_type === 'App\Models\User')
                                             <span class="badge bg-warning">Worker Payment</span>
@@ -248,12 +248,12 @@
                                                     : 0;
                                                 $purchaseRemaining = max(0, $purchaseTotal - $purchasePaid);
                                             @endphp
-                                            <br><small class="text-muted">Total: Rs {{ number_format($purchaseTotal, 2) }}
+                                            <br><small class="text-muted">Total: Rs {{ zeb_money($purchaseTotal) }}
                                                 |
-                                                Remaining: Rs {{ number_format($purchaseRemaining, 2) }}</small>
+                                                Remaining: Rs {{ zeb_money($purchaseRemaining) }}</small>
                                         @endif
                                     </td>
-                                    <td><strong>Rs {{ number_format($transaction->amount, 2) }}</strong></td>
+                                    <td><strong>Rs {{ zeb_money($transaction->amount) }}</strong></td>
                                     <td>{{ $transaction->type }}</td>
                                     <td>
                                         <span
@@ -300,7 +300,7 @@
                                             <td>{{ \Carbon\Carbon::parse($expense->date)->format('d M, Y h:i A') }}</td>
                                             <td>{{ $expense->title }}</td>
                                             <td>{{ $expense->category ?? '-' }}</td>
-                                            <td><strong>Rs {{ number_format($expense->amount, 2) }}</strong></td>
+                                            <td><strong>Rs {{ zeb_money($expense->amount) }}</strong></td>
                                             <td>{{ $expense->user->name ?? 'Unknown' }}</td>
                                             <td>{{ $expense->notes ?? '-' }}</td>
                                         </tr>

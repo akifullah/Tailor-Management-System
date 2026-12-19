@@ -69,7 +69,7 @@
                                                 <div class="col-md-3">
                                                     <strong>Total Order Amount:</strong>
                                                     <h5 class="text-primary mb-0">Rs <span
-                                                            id="payment_total_display">0.00</span></h5>
+                                                            id="payment_total_display">0</span></h5>
                                                 </div>
                                                 <div class="col-md-3">
                                                     <strong>Payment Status:</strong>
@@ -86,7 +86,7 @@
                                                         id="partial_amount" class="form-control mt-1" min="0.01"
                                                         value="0">
                                                     <small class="text-muted">Remaining: Rs <span
-                                                            id="remaining_amount_display">0.00</span></small>
+                                                            id="remaining_amount_display">0</span></small>
                                                 </div>
                                             </div>
                                         </div>
@@ -128,7 +128,7 @@
 
                             <div class="row">
                                 <div class="col-md-6">
-                                    <h4>Grand Total: <span id="grandTotal">0.00</span></h4>
+                                    <h4>Grand Total: <span id="grandTotal">0</span></h4>
                                 </div>
                             </div>
 
@@ -282,14 +282,14 @@
                 } else if (paymentStatus === 'full') {
                     $('#partial_amount_div').hide();
                     $('#partial_amount').prop('required', false).val('');
-                    $('#remaining_amount_display').text('0.00');
+                    $('#remaining_amount_display').text('0');
                     $('#payment_method_row').show();
                     $('#payment_method').prop('required', true);
                     $('#payment_method_required').show();
                 } else if (paymentStatus === 'no_payment') {
                     $('#partial_amount_div').hide();
                     $('#partial_amount').prop('required', false).val('');
-                    $('#remaining_amount_display').text('0.00');
+                    $('#remaining_amount_display').text('0');
                     $('#payment_method_row').show();
                     $('#payment_method').prop('required', false).val('cash');
                     $('#payment_method_required').hide();
@@ -311,8 +311,8 @@
             const grandTotal = parseFloat($('#grandTotal').text()) || 0;
             const paidAmount = parseFloat($('#partial_amount').val()) || 0;
             const remaining = Math.max(0, grandTotal - paidAmount);
-            $('#remaining_amount_display').text(remaining.toFixed(2));
-            $('#payment_total_display').text(grandTotal.toFixed(2));
+            $('#remaining_amount_display').text(zebMoney(remaining));
+            $('#payment_total_display').text(zebMoney(grandTotal));
 
             $('#partial_amount').attr('max', grandTotal.toFixed(2));
 
@@ -394,8 +394,8 @@
             $('.item-total').each(function() {
                 grandTotal += parseFloat($(this).val()) || 0;
             });
-            $('#grandTotal').text(grandTotal.toFixed(2));
-            $('#payment_total_display').text(grandTotal.toFixed(2));
+            $('#grandTotal').text(zebMoney(grandTotal));
+            $('#payment_total_display').text(zebMoney(grandTotal));
             if ($('#payment_status').val() === 'partial') {
                 updateRemainingAmount();
             }

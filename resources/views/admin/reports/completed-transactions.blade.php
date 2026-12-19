@@ -37,7 +37,7 @@
                 <div class="card-body">
                     <h6>Completed Orders</h6>
                     <h4 class="text-success">{{ $summary['completed_orders_count'] ?? 0 }}</h4>
-                    <small>Amount: Rs {{ number_format($summary['completed_orders_amount'] ?? 0, 2) }}</small>
+                    <small>Amount: Rs {{ zeb_money($summary['completed_orders_amount'] ?? 0) }}</small>
                 </div>
             </div>
         </div>
@@ -46,7 +46,7 @@
                 <div class="card-body">
                     <h6>Completed Purchases</h6>
                     <h4 class="text-success">{{ $summary['completed_purchases_count'] ?? 0 }}</h4>
-                    <small>Amount: Rs {{ number_format($summary['completed_purchases_amount'] ?? 0, 2) }}</small>
+                    <small>Amount: Rs {{ zeb_money($summary['completed_purchases_amount'] ?? 0) }}</small>
                 </div>
             </div>
         </div>
@@ -54,7 +54,7 @@
             <div class="card border-primary h-100">
                 <div class="card-body">
                     <h6>Total Completed</h6>
-                    <h4 class="text-primary">Rs {{ number_format(($summary['completed_orders_amount'] ?? 0) + ($summary['completed_purchases_amount'] ?? 0), 2) }}</h4>
+                    <h4 class="text-primary">Rs {{ zeb_money(($summary['completed_orders_amount'] ?? 0) + ($summary['completed_purchases_amount'] ?? 0)) }}</h4>
                 </div>
             </div>
         </div>
@@ -98,13 +98,13 @@
                             <td>{{ $order->customer->name ?? 'N/A' }}</td>
                             <td>{{ $order->order_date }}</td>
                             <td>
-                                Rs {{ number_format($effectiveTotal, 2) }}
+                                Rs {{ zeb_money($effectiveTotal) }}
                                 
                             </td>
                             <td class="text-success">
-                                Rs {{ number_format($netPaid, 2) }}
+                                Rs {{ zeb_money($netPaid) }}
                                 @if($totalDiscount > 0)
-                                    <br/><small class="text-muted">Discount: Rs {{ number_format($totalDiscount,2) }}</small>
+                                    <br/><small class="text-muted">Discount: Rs {{ zeb_money($totalDiscount) }}</small>
                                 @endif
                             </td>
                             <!-- <td>
@@ -160,8 +160,8 @@
                             <td>{{ $purchase->created_at->format('Y-m-d') }}</td>
                             <td>{{ $purchase->product->title ?? 'N/A' }}</td>
                             <td>{{ $purchase->supplier->name ?? 'N/A' }}</td>
-                            <td>Rs {{ number_format($totalAmount, 2) }}</td>
-                            <td class="text-success">Rs {{ number_format($totalPaid, 2) }}</td>
+                            <td>Rs {{ zeb_money($totalAmount) }}</td>
+                            <td class="text-success">Rs {{ zeb_money($totalPaid) }}</td>
                             <td><span class="badge bg-success">Paid</span></td>
                         </tr>
                         @empty

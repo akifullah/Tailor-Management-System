@@ -38,7 +38,7 @@
                     <div class="card-body">
                         <h6>Total Pending</h6>
                         <h4 class="text-danger">Rs
-                            {{ number_format(($summary['pending_orders_amount'] ?? 0) + ($summary['pending_sewing_orders_amount'] ?? 0) + ($summary['pending_purchases_amount'] ?? 0), 2) }}
+                            {{ zeb_money(($summary['pending_orders_amount'] ?? 0) + ($summary['pending_sewing_orders_amount'] ?? 0) + ($summary['pending_purchases_amount'] ?? 0)) }}
                         </h4>
                     </div>
                 </div>
@@ -49,7 +49,7 @@
                     <div class="card-body">
                         <h6>Pending Orders</h6>
                         <h4 class="text-warning">{{ $summary['pending_orders_count'] ?? 0 }}</h4>
-                        <h6>Amount: Rs {{ number_format($summary['pending_orders_amount'] ?? 0, 2) }}</h6>
+                        <h6>Amount: Rs {{ zeb_money($summary['pending_orders_amount'] ?? 0) }}</h6>
                     </div>
                 </div>
             </div>
@@ -58,7 +58,7 @@
                     <div class="card-body">
                         <h6>Pending Sewing Orders</h6>
                         <h4 class="text-warning">{{ $summary['pending_sewing_orders_count'] ?? 0 }}</h4>
-                        <h6>Amount: Rs {{ number_format($summary['pending_sewing_orders_amount'] ?? 0, 2) }}</h6>
+                        <h6>Amount: Rs {{ zeb_money($summary['pending_sewing_orders_amount'] ?? 0) }}</h6>
                     </div>
                 </div>
             </div>
@@ -68,7 +68,7 @@
                     <div class="card-body">
                         <h6>Pending Purchases</h6>
                         <h4 class="text-warning">{{ $summary['pending_purchases_count'] ?? 0 }}</h4>
-                        <h6>Amount: Rs {{ number_format($summary['pending_purchases_amount'] ?? 0, 2) }}</h6>
+                        <h6>Amount: Rs {{ zeb_money($summary['pending_purchases_amount'] ?? 0) }}</h6>
                     </div>
                 </div>
             </div>
@@ -77,7 +77,7 @@
                     <div class="card-body">
                         <h6>Total Order Pending</h6>
                         <h4 class="text-danger">Rs
-                            {{ number_format($summary['pending_orders_amount'] ?? 0, 2) }}
+                            {{ zeb_money($summary['pending_orders_amount'] ?? 0) }}
                         </h4>
                     </div>
                 </div>
@@ -87,7 +87,7 @@
                     <div class="card-body">
                         <h6>Total Sewing Pending</h6>
                         <h4 class="text-danger">Rs
-                            {{ number_format($summary['pending_sewing_orders_amount'] ?? 0, 2) }}
+                            {{ zeb_money($summary['pending_sewing_orders_amount'] ?? 0) }}
                         </h4>
                     </div>
                 </div>
@@ -131,9 +131,9 @@
                                     <td>{{ $sewingOrder->customer->name ?? 'N/A' }}</td>
                                     <td>{{ $sewingOrder->order_date->format('d-m-Y') }}
                                     </td>
-                                    <td>Rs {{ number_format($sewingOrder->total_amount, 2) }}</td>
-                                    <td class="text-success">Rs {{ number_format($sewingTotalPaid, 2) }}</td>
-                                    <td class="text-warning"><strong>Rs {{ number_format($sewingRemaining, 2) }}</strong>
+                                    <td>Rs {{ zeb_money($sewingOrder->total_amount) }}</td>
+                                    <td class="text-success">Rs {{ zeb_money($sewingTotalPaid) }}</td>
+                                    <td class="text-warning"><strong>Rs {{ zeb_money($sewingRemaining) }}</strong>
                                     </td>
                                     <!-- <td>
                                         @if (isset($sewingOrder->status))
@@ -214,9 +214,9 @@
                                         </td>
                                         <td>{{ $order->customer->name ?? 'N/A' }}</td>
                                         <td>{{ $order->order_date->format("d-m-Y") }}</td>
-                                        <td>Rs {{ number_format($order->total_amount, 2) }}</td>
-                                        <td class="text-success">Rs {{ number_format($totalPaid, 2) }}</td>
-                                        <td class="text-warning"><strong>Rs {{ number_format($remaining, 2) }}</strong></td>
+                                        <td>Rs {{ zeb_money($order->total_amount) }}</td>
+                                        <td class="text-success">Rs {{ zeb_money($totalPaid) }}</td>
+                                        <td class="text-warning"><strong>Rs {{ zeb_money($remaining) }}</strong></td>
                                         <!-- <td>
                                             @if (isset($order->order_status))
                                                 @switch($order->order_status)
@@ -298,9 +298,9 @@
                                             <td>{{ $purchase->created_at->format('Y-m-d') }}</td>
                                             <td>{{ $purchase->product->title ?? 'N/A' }}</td>
                                             <td>{{ $purchase->supplier->name ?? 'N/A' }}</td>
-                                            <td>Rs {{ number_format($totalAmount, 2) }}</td>
-                                            <td class="text-success">Rs {{ number_format($totalPaid, 2) }}</td>
-                                            <td class="text-warning"><strong>Rs {{ number_format($remaining, 2) }}</strong></td>
+                                            <td>Rs {{ zeb_money($totalAmount) }}</td>
+                                            <td class="text-success">Rs {{ zeb_money($totalPaid) }}</td>
+                                            <td class="text-warning"><strong>Rs {{ zeb_money($remaining) }}</strong></td>
                                         </tr>
                                     @empty
                                         <tr>

@@ -59,7 +59,7 @@
             <div class="card border-info">
                 <div class="card-body">
                     <h6>Total Order Amount</h6>
-                    <h4 class="text-info">Rs {{ number_format($customerSummary['total_order_amount'] ?? 0, 2) }}</h4>
+                    <h4 class="text-info">Rs {{ zeb_money($customerSummary['total_order_amount'] ?? 0) }}</h4>
                 </div>
             </div>
         </div>
@@ -67,7 +67,7 @@
             <div class="card border-success">
                 <div class="card-body">
                     <h6>Total Paid</h6>
-                    <h4 class="text-success">Rs {{ number_format($customerSummary['total_paid'] ?? 0, 2) }}</h4>
+                    <h4 class="text-success">Rs {{ zeb_money($customerSummary['total_paid'] ?? 0) }}</h4>
                 </div>
             </div>
         </div>
@@ -75,7 +75,7 @@
             <div class="card border-warning">
                 <div class="card-body">
                     <h6>Remaining Amount</h6>
-                    <h4 class="text-warning">Rs {{ number_format($customerSummary['total_remaining'] ?? 0, 2) }}</h4>
+                    <h4 class="text-warning">Rs {{ zeb_money($customerSummary['total_remaining'] ?? 0) }}</h4>
                     <small class="text-muted">{{ $customerSummary['pending_orders'] ?? 0 }} pending orders</small>
                 </div>
             </div>
@@ -114,10 +114,10 @@
                         <tr>
                             <td>{{ $order->order_number }}</td>
                             <td>{{ $order->order_date }}</td>
-                            <td><strong>Rs {{ number_format($order->total_amount, 2) }}</strong></td>
-                            <td class="text-success">Rs {{ number_format($totalPaid, 2) }}</td>
+                            <td><strong>Rs {{ zeb_money($order->total_amount) }}</strong></td>
+                            <td class="text-success">Rs {{ zeb_money($totalPaid) }}</td>
                             <td class="text-{{ $remaining > 0 ? 'warning' : 'success' }}">
-                                <strong>Rs {{ number_format($remaining, 2) }}</strong>
+                                <strong>Rs {{ zeb_money($remaining) }}</strong>
                             </td>
                             <td>
                                 @if($remaining <= 0)
@@ -177,7 +177,7 @@
                                     N/A
                                 @endif
                             </td>
-                            <td><strong>Rs {{ number_format($payment->amount, 2) }}</strong></td>
+                            <td><strong>Rs {{ zeb_money($payment->amount) }}</strong></td>
                             <td>
                                 <span class="badge bg-secondary">{{ ucfirst(str_replace('_', ' ', $payment->payment_method)) }}</span>
                             </td>
@@ -189,14 +189,14 @@
                     <tfoot>
                         <tr>
                             <th colspan="2" class="text-end">Total Payments:</th>
-                            <th>Rs {{ number_format($customerPayments->sum('amount'), 2) }}</th>
+                            <th>Rs {{ zeb_money($customerPayments->sum('amount')) }}</th>
                             <th colspan="3"></th>
                         </tr>
                         @if($customerSummary)
                         <tr>
                             <th colspan="2" class="text-end">Remaining Amount:</th>
                             <th class="text-{{ ($customerSummary['total_remaining'] ?? 0) > 0 ? 'warning' : 'success' }}">
-                                Rs {{ number_format($customerSummary['total_remaining'] ?? 0, 2) }}
+                                Rs {{ zeb_money($customerSummary['total_remaining'] ?? 0) }}
                             </th>
                             <th colspan="3"></th>
                         </tr>
@@ -224,7 +224,7 @@
             <div class="card border-info">
                 <div class="card-body">
                     <h6>Total Purchase Amount</h6>
-                    <h4 class="text-info">Rs {{ number_format($supplierSummary['total_purchase_amount'] ?? 0, 2) }}</h4>
+                    <h4 class="text-info">Rs {{ zeb_money($supplierSummary['total_purchase_amount'] ?? 0) }}</h4>
                 </div>
             </div>
         </div>
@@ -232,7 +232,7 @@
             <div class="card border-success">
                 <div class="card-body">
                     <h6>Total Paid</h6>
-                    <h4 class="text-success">Rs {{ number_format($supplierSummary['total_paid'] ?? 0, 2) }}</h4>
+                    <h4 class="text-success">Rs {{ zeb_money($supplierSummary['total_paid'] ?? 0) }}</h4>
                 </div>
             </div>
         </div>
@@ -240,7 +240,7 @@
             <div class="card border-warning">
                 <div class="card-body">
                     <h6>Remaining Amount</h6>
-                    <h4 class="text-warning">Rs {{ number_format($supplierSummary['total_remaining'] ?? 0, 2) }}</h4>
+                    <h4 class="text-warning">Rs {{ zeb_money($supplierSummary['total_remaining'] ?? 0) }}</h4>
                     <small class="text-muted">{{ $supplierSummary['pending_purchases'] ?? 0 }} pending purchases</small>
                 </div>
             </div>
@@ -277,12 +277,12 @@
                         <tr>
                             <td>{{ $purchase->created_at->format('Y-m-d') }}</td>
                             <td>{{ $purchase->product->title ?? 'N/A' }}</td>
-                            <td>{{ number_format($purchase->quantity_meters, 2) }}m</td>
-                            <td>Rs {{ number_format($purchase->price_per_meter, 2) }}</td>
-                            <td><strong>Rs {{ number_format($totalAmount, 2) }}</strong></td>
-                            <td class="text-success">Rs {{ number_format($totalPaid, 2) }}</td>
+                            <td>{{ zeb_money($purchase->quantity_meters) }}m</td>
+                            <td>Rs {{ zeb_money($purchase->price_per_meter) }}</td>
+                            <td><strong>Rs {{ zeb_money($totalAmount) }}</strong></td>
+                            <td class="text-success">Rs {{ zeb_money($totalPaid) }}</td>
                             <td class="text-{{ $remaining > 0 ? 'warning' : 'success' }}">
-                                <strong>Rs {{ number_format($remaining, 2) }}</strong>
+                                <strong>Rs {{ zeb_money($remaining) }}</strong>
                             </td>
                             <td>
                                 @if($remaining <= 0)
@@ -331,7 +331,7 @@
                                     N/A
                                 @endif
                             </td>
-                            <td><strong>Rs {{ number_format($payment->amount, 2) }}</strong></td>
+                            <td><strong>Rs {{ zeb_money($payment->amount) }}</strong></td>
                             <td>
                                 <span class="badge bg-secondary">{{ ucfirst(str_replace('_', ' ', $payment->payment_method)) }}</span>
                             </td>
@@ -343,14 +343,14 @@
                     <tfoot>
                         <tr>
                             <th colspan="3" class="text-end">Total Payments:</th>
-                            <th>Rs {{ number_format($supplierPayments->sum('amount'), 2) }}</th>
+                            <th>Rs {{ zeb_money($supplierPayments->sum('amount')) }}</th>
                             <th colspan="3"></th>
                         </tr>
                         @if($supplierSummary)
                         <tr>
                             <th colspan="3" class="text-end">Remaining Amount:</th>
                             <th class="text-{{ ($supplierSummary['total_remaining'] ?? 0) > 0 ? 'warning' : 'success' }}">
-                                Rs {{ number_format($supplierSummary['total_remaining'] ?? 0, 2) }}
+                                Rs {{ zeb_money($supplierSummary['total_remaining'] ?? 0) }}
                             </th>
                             <th colspan="3"></th>
                         </tr>

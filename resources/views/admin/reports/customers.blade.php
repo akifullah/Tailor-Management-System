@@ -52,7 +52,7 @@
                                     <td>{{ $customer['name'] }}</td>
                                     <td>{{ $customer['phone'] ?? 'N/A' }}</td>
                                     <td>{{ $customer['total_orders'] }}</td>
-                                    <td>{{ number_format($customer['total_spent'], 2) }}</td>
+                                    <td>{{ zeb_money($customer['total_spent']) }}</td>
                                     <td>{{ $customer['last_order_date'] ?? 'N/A' }}</td>
                                     <td>
                                         <a href="{{ route('reports.customers.ledger', $customer['id']) }}" class="btn btn-sm btn-primary">View Details</a>

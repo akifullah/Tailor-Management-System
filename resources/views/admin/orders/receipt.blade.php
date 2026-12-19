@@ -99,9 +99,9 @@
                         <td style="max-width: 35mm; word-wrap: break-word;">
                             {{ $item->product ? $item->product->title : 'Custom Item' }}
                         </td>
-                        <td class="right">{{ number_format($item->quantity_meters, 2) }}</td>
-                        <td class="right">{{ number_format($item->sell_price, 2) }}</td>
-                        <td class="right">{{ number_format($item->total_price, 2) }}</td>
+                        <td class="right">{{ zeb_money($item->quantity_meters) }}</td>
+                        <td class="right">{{ zeb_money($item->sell_price) }}</td>
+                        <td class="right">{{ zeb_money($item->total_price) }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -110,24 +110,24 @@
         <table>
             <tr>
                 <td class="bold">Total</td>
-                <td class="right bold">Rs {{ number_format($order->total_amount, 2) }}</td>
+                <td class="right bold">Rs {{ zeb_money($order->total_amount) }}</td>
             </tr>
 
             {{-- <tr>
                 <td>Refunded</td>
-                <td class="right">Rs -{{ number_format($totalRefunded, 2) }}</td>
+                <td class="right">Rs -{{ zeb_money($totalRefunded) }}</td>
             </tr> --}}
             <tr>
                 <td>Discount</td>
-                <td class="right bold">Rs {{ number_format($discount, 2) }}</td>
+                <td class="right bold">Rs {{ zeb_money($discount) }}</td>
             </tr>
             <tr>
                 <td>Total Paid</td>
-                <td class="right bold">Rs {{ number_format($netPaid, 2) }}</td>
+                <td class="right bold">Rs {{ zeb_money($netPaid) }}</td>
             </tr>
             <tr>
                 <td class="bold">Remaining</td>
-                <td class="right bold">Rs {{ number_format($remaining, 2) }}</td>
+                <td class="right bold">Rs {{ zeb_money($remaining) }}</td>
             </tr>
         </table>
         <div class="line"></div>

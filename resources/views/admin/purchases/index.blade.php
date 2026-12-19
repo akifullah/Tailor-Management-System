@@ -74,15 +74,15 @@
                                         <td>{{ $purchase->created_at->format('Y-m-d H:i') }}</td>
                                         <td>{{ $purchase->product->title ?? '-' }}</td>
                                         <td>{{ $purchase->supplier->name ?? '-' }}</td>
-                                        <td>{{ number_format($purchase->quantity_meters, 2) }}</td>
-                                        <td>Rs {{ number_format($purchase->price_per_meter, 2) }}</td>
-                                        <td><strong>Rs {{ number_format($totalAmount, 2) }}</strong></td>
+                                        <td>{{ zeb_money($purchase->quantity_meters) }}</td>
+                                        <td>Rs {{ zeb_money($purchase->price_per_meter) }}</td>
+                                        <td><strong>Rs {{ zeb_money($totalAmount) }}</strong></td>
                                         <td>
-                                            <span class="text-success">Rs {{ number_format($totalPaid, 2) }}</span>
+                                            <span class="text-success">Rs {{ zeb_money($totalPaid) }}</span>
                                         </td>
                                         <td>
                                             <span class="text-{{ $remaining > 0 ? 'warning' : 'success' }}">
-                                                Rs {{ number_format($remaining, 2) }}
+                                                Rs {{ zeb_money($remaining) }}
                                             </span>
                                             @if ($remaining > 0)
                                                 <span class="badge bg-warning">Pending</span>
@@ -149,7 +149,7 @@
                                         onclick="setMaxAmount({{ $purchase->id }})">Max</button>
                                 </div>
                                 <small class="text-muted">Remaining: Rs <span
-                                        class="remaining-amount-{{ $purchase->id }}">{{ number_format($remaining, 2) }}</span></small>
+                                        class="remaining-amount-{{ $purchase->id }}">{{ zeb_money($remaining) }}</span></small>
                             </div>
 
                             <div class="mb-3">
@@ -204,16 +204,16 @@
                         <div class="modal-body">
                             <div class="row mb-3">
                                 <div class="col-md-4">
-                                    <strong>Total Amount:</strong> Rs {{ number_format($totalAmount, 2) }}
+                                    <strong>Total Amount:</strong> Rs {{ zeb_money($totalAmount) }}
                                 </div>
                                 <div class="col-md-4">
                                     <strong>Total Paid:</strong> <span class="text-success">Rs
-                                        {{ number_format($totalPaid, 2) }}</span>
+                                        {{ zeb_money($totalPaid) }}</span>
                                 </div>
                                 <div class="col-md-4">
                                     <strong>Remaining:</strong> <span
                                         class="text-{{ $remaining > 0 ? 'warning' : 'success' }}">Rs
-                                        {{ number_format($remaining, 2) }}</span>
+                                        {{ zeb_money($remaining) }}</span>
                                 </div>
                             </div>
 
@@ -231,7 +231,7 @@
                                     @foreach ($purchase->payments as $payment)
                                         <tr>
                                             <td>{{ $payment->payment_date->format('Y-m-d h:i A') }}</td>
-                                            <td><strong>Rs {{ number_format($payment->amount, 2) }}</strong></td>
+                                            <td><strong>Rs {{ zeb_money($payment->amount) }}</strong></td>
                                             <td>
                                                 <span
                                                     class="badge bg-info">{{ ucfirst(str_replace('_', ' ', $payment->payment_method)) }}</span>

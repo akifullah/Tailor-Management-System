@@ -40,7 +40,7 @@
                             <span class="zeb-stat-chip"><i class="mdi mdi-cart-outline"></i></span>
                         </div>
                         <div class="zeb-stat-value">{{ $stats['today_orders'] }}</div>
-                        <div class="zeb-stat-sub">Revenue: Rs {{ number_format($stats['today_revenue'], 2) }}</div>
+                        <div class="zeb-stat-sub">Revenue: Rs {{ zeb_money($stats['today_revenue']) }}</div>
                     </div>
                 </div>
             </div>
@@ -51,7 +51,7 @@
                             <span class="zeb-stat-label">Total revenue</span>
                             <span class="zeb-stat-chip"><i class="mdi mdi-cash-multiple"></i></span>
                         </div>
-                        <div class="zeb-stat-value">Rs {{ number_format($stats['total_revenue'], 2) }}</div>
+                        <div class="zeb-stat-value">Rs {{ zeb_money($stats['total_revenue']) }}</div>
                     </div>
                 </div>
             </div>
@@ -62,8 +62,8 @@
                             <span class="zeb-stat-label">Total expenses</span>
                             <span class="zeb-stat-chip"><i class="mdi mdi-trending-down"></i></span>
                         </div>
-                        <div class="zeb-stat-value">Rs {{ number_format($stats['total_expenses'], 2) }}</div>
-                        <div class="zeb-stat-sub">Today: Rs {{ number_format($stats['today_expenses'], 2) }}</div>
+                        <div class="zeb-stat-value">Rs {{ zeb_money($stats['total_expenses']) }}</div>
+                        <div class="zeb-stat-sub">Today: Rs {{ zeb_money($stats['today_expenses']) }}</div>
                     </div>
                 </div>
             </div>
@@ -85,8 +85,8 @@
                             <span class="zeb-stat-label">Total paid (orders)</span>
                             <span class="zeb-stat-chip"><i class="mdi mdi-check-circle-outline"></i></span>
                         </div>
-                        <div class="zeb-stat-value">Rs {{ number_format($stats['total_paid'], 2) }}</div>
-                        <div class="zeb-stat-sub">Today: Rs {{ number_format($stats['today_payments_received'], 2) }}</div>
+                        <div class="zeb-stat-value">Rs {{ zeb_money($stats['total_paid']) }}</div>
+                        <div class="zeb-stat-sub">Today: Rs {{ zeb_money($stats['today_payments_received']) }}</div>
                     </div>
                 </div>
             </div>
@@ -97,7 +97,7 @@
                             <span class="zeb-stat-label">Pending amount</span>
                             <span class="zeb-stat-chip"><i class="mdi mdi-clock-outline"></i></span>
                         </div>
-                        <div class="zeb-stat-value">Rs {{ number_format($stats['total_pending'], 2) }}</div>
+                        <div class="zeb-stat-value">Rs {{ zeb_money($stats['total_pending']) }}</div>
                         <div class="zeb-stat-sub">{{ $stats['pending_orders'] }} pending orders</div>
                     </div>
                 </div>
@@ -121,8 +121,8 @@
                             <span class="zeb-stat-label">Purchase payments</span>
                             <span class="zeb-stat-chip"><i class="mdi mdi-truck-outline"></i></span>
                         </div>
-                        <div class="zeb-stat-value">Rs {{ number_format($stats['total_purchase_paid'], 2) }}</div>
-                        <div class="zeb-stat-sub">Pending: Rs {{ number_format($stats['total_purchase_pending'], 2) }}</div>
+                        <div class="zeb-stat-value">Rs {{ zeb_money($stats['total_purchase_paid']) }}</div>
+                        <div class="zeb-stat-sub">Pending: Rs {{ zeb_money($stats['total_purchase_pending']) }}</div>
                     </div>
                 </div>
             </div>
@@ -202,9 +202,9 @@
                                             </td>
                                             <td>{{ $order->customer->name ?? 'Walk-in' }}</td>
                                             {{-- <td>{{ \Carbon\Carbon::parse($order->order_date)->format('Y-m-d') }}</td> --}}
-                                            <td>Rs {{ number_format($order->total_amount, 2) }}</td>
-                                            <td>Rs {{ number_format($paid, 2) }}</td>
-                                            <td>Rs {{ number_format($pending, 2) }}</td>
+                                            <td>Rs {{ zeb_money($order->total_amount) }}</td>
+                                            <td>Rs {{ zeb_money($paid) }}</td>
+                                            <td>Rs {{ zeb_money($pending) }}</td>
                                             <td class="text-end">
                                                 <a href="{{ route('orders.show', $order->id) }}"
                                                     class="btn btn-sm btn-outline-primary">View</a>
@@ -260,9 +260,9 @@
                                     <td>{{ \Carbon\Carbon::parse($order->delivery_date ?? $order->order_date)->format('Y-m-d') }}
                                     </td>
                                     <td class="text-capitalize">{{ $order->order_status }}</td>
-                                    <td>Rs {{ number_format($order->total_amount, 2) }}</td>
-                                    <td>Rs {{ number_format($paid, 2) }}</td>
-                                    <td>Rs {{ number_format($pending, 2) }}</td>
+                                    <td>Rs {{ zeb_money($order->total_amount) }}</td>
+                                    <td>Rs {{ zeb_money($paid) }}</td>
+                                    <td>Rs {{ zeb_money($pending) }}</td>
                                     <td class="text-end">
                                         <a href="{{ route('sewing-orders.show', $order->id) }}"
                                             class="btn btn-sm btn-outline-primary">View</a>
@@ -360,7 +360,7 @@
                                             <tr>
                                                 <td>{{ ucfirst(str_replace('_', ' ', $method->payment_method)) }}</td>
                                                 <td class="text-end"><strong>Rs
-                                                        {{ number_format($method->total, 2) }}</strong>
+                                                        {{ zeb_money($method->total) }}</strong>
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -465,7 +465,7 @@
                                                         <span class="badge bg-info">Purchase</span>
                                                     @endif
                                                 </td>
-                                                <td><strong>Rs {{ number_format($payment->amount, 2) }}</strong></td>
+                                                <td><strong>Rs {{ zeb_money($payment->amount) }}</strong></td>
                                                 <td><span
                                                         class="badge bg-secondary">{{ ucfirst(str_replace('_', ' ', $payment->payment_method)) }}</span>
                                                 </td>
@@ -512,7 +512,7 @@
                                                     </td>
                                                     <td>{{ $order?->customer?->name }}<br><small class="text-muted">{{ $order?->customer?->customer_id ?? "-" }}/{{ $order?->customer?->id ?? "-" }}</small></td>
                                                     <td>{{ $order->order_date->format("Y-m-d") }}</td>
-                                                    <td>Rs {{ number_format($order->total_amount, 2) }}</td>
+                                                    <td>Rs {{ zeb_money($order->total_amount) }}</td>
                                                     <td>
                                                         @if ($remaining <= 0)
                                                             <span class="badge bg-success">Paid</span>
@@ -560,7 +560,7 @@
                                                 <td>{{ \Carbon\Carbon::parse($expense->date)->format('Y-m-d') }}</td>
                                                 <td>{{ $expense->title }}</td>
                                                 <td>{{ $expense->category ?? '-' }}</td>
-                                                <td><strong>Rs {{ number_format($expense->amount, 2) }}</strong></td>
+                                                <td><strong>Rs {{ zeb_money($expense->amount) }}</strong></td>
                                                 <td>{{ $expense?->user?->name ?? 'Unknown' }}</td>
                                             </tr>
                                         @empty

@@ -123,7 +123,7 @@
                                                 <td>
                                                     {{ $order?->delivery_date?->format('Y-m-d') }}
                                                 </td>
-                                                <td>Rs {{ number_format($order->total_amount, 2) }}</td>
+                                                <td>Rs {{ zeb_money($order->total_amount) }}</td>
                                                 <td>
                                                     @php
                                                         $totalPaid = $order->payments->sum('amount');
@@ -142,7 +142,7 @@
                                                     </span>
                                                     @if ($remaining > 0)
                                                         <br><small class="text-muted">Remaining: Rs
-                                                            {{ number_format($remaining, 2) }}</small>
+                                                            {{ zeb_money($remaining) }}</small>
                                                     @endif
                                                 </td>
                                                 <td>

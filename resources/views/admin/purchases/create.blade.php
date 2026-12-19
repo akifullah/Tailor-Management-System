@@ -56,7 +56,7 @@
                             <div class="row">
                                 <div class="col-md-4">
                                     <strong>Total Amount:</strong>
-                                    <h5 class="text-primary mb-0" id="totalAmount">Rs 0.00</h5>
+                                    <h5 class="text-primary mb-0" id="totalAmount">Rs 0</h5>
                                 </div>
                                 <div class="col-md-8">
                                     <label>Notes</label>
@@ -94,7 +94,7 @@
                     <label>Paid Amount (Rs) <span class="text-danger">*</span></label>
                     <input type="number" name="paid_amount" id="paid_amount" class="form-control" min="0.01"
                         step="0.01" />
-                    <small class="text-muted">Remaining: Rs <span id="remaining_amount_display">0.00</span></small>
+                    <small class="text-muted">Remaining: Rs <span id="remaining_amount_display">0</span></small>
                 </div>
                 <div class="col-md-3" id="payment_method_div" style="display: none;">
                     <label>Payment Method <span class="text-danger">*</span></label>
@@ -150,7 +150,7 @@
             const quantity = parseFloat(document.getElementById('quantity_meters').value) || 0;
             const price = parseFloat(document.getElementById('price_per_meter').value) || 0;
             const total = quantity * price;
-            document.getElementById('totalAmount').textContent = 'Rs ' + total.toFixed(2);
+            document.getElementById('totalAmount').textContent = 'Rs ' + zebMoney(total);
             return total;
         }
 
@@ -179,7 +179,7 @@
                 document.getElementById('payment_date').setAttribute('required', 'required');
                 // document.getElementById('person_reference_div').style.display = 'block';
                 // document.getElementById('payment_notes_div').style.display = 'block';
-                document.getElementById('remaining_amount_display').textContent = '0.00';
+                document.getElementById('remaining_amount_display').textContent = '0';
             } else if (paymentStatus === 'partial') {
                 paidAmountInput.value = ""
                 paidAmountInput.readOnly = false;
@@ -207,7 +207,7 @@
                 paidAmountInput.removeAttribute('required');
                 paymentMethodInput.removeAttribute('required');
                 document.getElementById('payment_date').removeAttribute('required');
-                document.getElementById('remaining_amount_display').textContent = total.toFixed(2);
+                document.getElementById('remaining_amount_display').textContent = zebMoney(total);
             }
         }
 
@@ -215,7 +215,7 @@
             const total = calculateTotal();
             const paid = parseFloat(document.getElementById('paid_amount').value) || 0;
             const remaining = Math.max(0, total - paid);
-            document.getElementById('remaining_amount_display').textContent = remaining.toFixed(2);
+            document.getElementById('remaining_amount_display').textContent = zebMoney(remaining);
 
             // Validate paid amount doesn't exceed total
             const paidAmountInput = document.getElementById('paid_amount');

@@ -81,8 +81,8 @@
                                             <span class="badge bg-warning">Adjustment</span>
                                         @endif
                                     </td>
-                                    <td>{{ number_format($txn->quantity_meters, 2) }}</td>
-                                    <td>{{ number_format($txn->balance_meters, 2) }}</td>
+                                    <td>{{ zeb_money($txn->quantity_meters) }}</td>
+                                    <td>{{ zeb_money($txn->balance_meters) }}</td>
                                     <td><a href="{{ route('orders.show', $txn->order_id) }}">{{ $txn->reference_number ?? 'N/A' }}</a></td>
                                     
                                     <td>{{ $txn->notes }}</td>

@@ -37,7 +37,7 @@
                                 <td>{{ $index + 1 }}</td>
                                 <td>{{ $worker->name }}</td>
                                 <td>{{ $worker->email }}</td>
-                                <td>Rs {{ number_format($worker->ledger_summary['paid'] ?? 0, 2) }}</td>
+                                <td>Rs {{ zeb_money($worker->ledger_summary['paid'] ?? 0) }}</td>
                                 <td>
                                     <a href="{{ route('admin.workers.ledger.show', $worker->id) }}" class="btn btn-sm btn-primary">View Ledger</a>
                                 </td>

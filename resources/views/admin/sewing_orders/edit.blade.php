@@ -85,7 +85,7 @@
                                                 <div class="col-md-3">
                                                     <strong>Total Order Amount:</strong>
                                                     <h5 class="text-primary mb-0">Rs <span
-                                                            id="payment_total_display">0.00</span></h5>
+                                                            id="payment_total_display">0</span></h5>
                                                 </div>
                                             </div>
                                         </div>
@@ -103,7 +103,7 @@
 
                             <div class="row">
                                 <div class="col-md-6">
-                                    <h4>Grand Total: Rs <span id="grandTotal">0.00</span></h4>
+                                    <h4>Grand Total: Rs <span id="grandTotal">0</span></h4>
                                 </div>
                             </div>
 
@@ -177,8 +177,8 @@
             $('.item-total').each(function() {
                 grandTotal += parseFloat($(this).val()) || 0;
             });
-            $('#grandTotal').text(grandTotal.toFixed(2));
-            $('#payment_total_display').text(grandTotal.toFixed(2));
+            $('#grandTotal').text(zebMoney(grandTotal));
+            $('#payment_total_display').text(zebMoney(grandTotal));
         }
 
         function addItemRow(prefill = {}) {
@@ -253,7 +253,7 @@
                 } else {
                     $('#partial_amount_div').hide();
                     $('#partial_amount').prop('required', false).val('');
-                    $('#remaining_amount_display').text('0.00');
+                    $('#remaining_amount_display').text('0');
                 }
             });
 

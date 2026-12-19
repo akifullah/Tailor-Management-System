@@ -149,7 +149,7 @@
                                                 <a target="_blank"
                                                     href="{{ route('customers.measurements', ['id' => $order->customer->id]) }}">{{ $order->customer->name ?? 'N/A' }}</a>
                                             </td>
-                                            <td>{{ number_format($order->total_amount, 2) }}</td>
+                                            <td>{{ zeb_money($order->total_amount) }}</td>
                                             <td>
                                                 @if ($order->order_status === 'cancelled' || $order->is_return)
                                                     <span class="badge bg-secondary">--</span>
@@ -159,14 +159,14 @@
                                                     </span>
                                                     @if ($remaining > 0)
                                                         <br><small class="text-muted">Remaining: Rs
-                                                            {{ number_format($remaining, 2) }}</small>
+                                                            {{ zeb_money($remaining) }}</small>
                                                     @elseif ($remaining < 0)
                                                         <br><small class="text-danger">Overpaid: Rs
-                                                            {{ number_format(abs($remaining), 2) }}</small>
+                                                            {{ zeb_money(abs($remaining)) }}</small>
                                                     @endif
                                                     @if ($totalRefunded > 0)
                                                         <br><small class="text-info">Refunded: Rs
-                                                            {{ number_format($totalRefunded, 2) }}</small>
+                                                            {{ zeb_money($totalRefunded) }}</small>
                                                     @endif
                                                 @endif
                                             </td>
