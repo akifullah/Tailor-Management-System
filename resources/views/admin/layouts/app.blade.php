@@ -30,11 +30,13 @@
 
     <!-- Dark Gold Theme -->
     <link href="{{ asset('assets/css/theme-dark-gold.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/css/theme-glass.css') }}?v=20261219" rel="stylesheet" type="text/css" />
+    <meta name="theme-color" content="#eef1f6">
 
     <!-- Icons -->
     <link href="{{ asset('assets/css/icons.min.css') }}" rel="stylesheet" type="text/css" />
 
-    <script src="{{ asset('assets/js/head.js') }}"></script>
+    <script src="{{ asset('assets/js/head.js') }}?v=20261219"></script>
     <style>
         td {
             background-color: transparent !important;
@@ -88,12 +90,12 @@ https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/jameel-noori.min.css
                     <ul class="list-unstyled topnav-menu mb-0 d-flex align-items-center">
 
                         <!-- Light/Dark Mode Button Themes -->
-                        {{-- <li class="d-none d-sm-flex">
-                            <button type="button" class="btn nav-link" id="light-dark-mode">
+                        <li class="d-flex">
+                            <button type="button" class="btn nav-link" id="light-dark-mode" title="Switch white / black" aria-label="Switch white / black">
                                 <i data-feather="moon" class="align-middle dark-mode"></i>
                                 <i data-feather="sun" class="align-middle light-mode"></i>
                             </button>
-                        </li> --}}
+                        </li>
 
                         <!-- User Dropdown -->
                         <li class="dropdown notification-list topbar-dropdown">

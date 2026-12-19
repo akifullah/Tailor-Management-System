@@ -1,0 +1,259 @@
+/* ==========================================
+   ZEB TAILORS — Glass layer (19 Dec 2026)
+   Loaded AFTER theme-dark-gold.css. White by default, black on the top-bar switch; gold kept. Makes the surfaces "Apple glass":
+   soft colour washes on a fixed layer, see-through cards, blurred glass top bar / side menu / dialogs, pill buttons.
+   Cards carry NO backdrop-filter (a blurred element traps position:fixed children such as modals).
+   Remove this file's <link> to get the flat dark-gold look back.
+   ========================================== */
+
+:root,
+[data-bs-theme="dark"] {
+    --zeb-bg-body: #0c0d11;
+    --zeb-bg-card: rgba(255, 255, 255, 0.065);
+    --zeb-bg-sidebar: transparent;
+    --zeb-bg-topbar: transparent;
+    --zeb-bg-input: rgba(255, 255, 255, 0.06);
+    --zeb-border: rgba(255, 255, 255, 0.1);
+    --zeb-border-light: rgba(255, 255, 255, 0.18);
+
+    --zeb-solid: #17181e;
+    --zeb-float: rgba(26, 27, 34, 0.97);
+    --zeb-wash-1: rgba(194, 138, 35, 0.22);
+    --zeb-wash-2: rgba(70, 120, 220, 0.2);
+    --zeb-wash-3: rgba(130, 100, 230, 0.17);
+    --zeb-wash-4: rgba(194, 138, 35, 0.12);
+    --zeb-glass: rgba(24, 25, 32, 0.6);
+    --zeb-glass-thick: rgba(24, 25, 32, 0.92);
+    --zeb-edge: rgba(255, 255, 255, 0.12);
+    --zeb-blur: blur(28px) saturate(180%);
+    --zeb-shine: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+    --zeb-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 34px -14px rgba(0, 0, 0, 0.55);
+    --zeb-shadow-bar: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 36px -12px rgba(0, 0, 0, 0.6);
+    --zeb-shadow-modal: 0 4px 12px rgba(0, 0, 0, 0.4), 0 32px 80px -12px rgba(0, 0, 0, 0.75);
+
+    --bs-secondary-bg: rgba(255, 255, 255, 0.05);
+    --bs-tertiary-bg: rgba(255, 255, 255, 0.065);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    :root, [data-bs-theme="dark"] { --zeb-bg-card: #1a1a1f; --zeb-bg-input: #1a1a1f; --zeb-glass: #17181e; --zeb-glass-thick: #17181e; --zeb-blur: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root, [data-bs-theme="dark"] { --zeb-glass: rgba(22, 23, 29, 0.97); --zeb-glass-thick: rgba(22, 23, 29, 0.98); }
+}
+
+/* ── GROUND ── */
+html { background-color: var(--zeb-bg-body) !important; }
+body, .account-page { background: transparent !important; }
+body::before {
+    content: ""; position: fixed; inset: 0; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none;
+    background:
+        radial-gradient(58% 52% at 4% -6%, var(--zeb-wash-1), transparent 72%),
+        radial-gradient(50% 46% at 102% 6%, var(--zeb-wash-2), transparent 72%),
+        radial-gradient(62% 54% at 74% 108%, var(--zeb-wash-3), transparent 72%),
+        radial-gradient(46% 42% at 12% 104%, var(--zeb-wash-4), transparent 72%);
+}
+@media print { html { background: #fff !important; } body::before { display: none; } }
+
+/* ── BARS: content scrolls under these, so they blur ── */
+.topbar-custom {
+    background: var(--zeb-glass) !important;
+    -webkit-backdrop-filter: var(--zeb-blur); backdrop-filter: var(--zeb-blur);
+    border-bottom: 1px solid var(--zeb-edge) !important;
+    box-shadow: var(--zeb-shadow-bar) !important;
+}
+.app-sidebar-menu {
+    background: var(--zeb-glass) !important;
+    -webkit-backdrop-filter: var(--zeb-blur); backdrop-filter: var(--zeb-blur);
+    border-right: 1px solid var(--zeb-edge) !important;
+    box-shadow: var(--zeb-shadow-bar) !important;
+}
+.app-sidebar-menu .h-100, #sidebar-menu, .logo-box { background: transparent !important; }
+.logo-box { border-bottom: 1px solid var(--zeb-border) !important; }
+#side-menu li a { border-radius: 12px !important; }
+.footer { background: transparent !important; border-top: 1px solid var(--zeb-border) !important; }
+
+/* ── CARDS ── */
+.card {
+    border: 1px solid var(--zeb-edge) !important;
+    border-radius: 20px !important;
+    box-shadow: var(--zeb-shadow) !important;
+}
+.card:hover { box-shadow: var(--zeb-shadow) !important; }
+.account-page .card {
+    background: var(--zeb-glass-thick) !important;
+    -webkit-backdrop-filter: var(--zeb-blur); backdrop-filter: var(--zeb-blur);
+    border: 1px solid var(--zeb-edge) !important;
+    border-radius: 28px !important;
+    box-shadow: var(--zeb-shadow-modal), var(--zeb-shine) !important;
+}
+
+/* ── BUTTONS / BADGES: pills ── */
+.btn, .btn-primary, .btn-primary:focus, .btn-outline-primary, .btn-success, .btn-warning, .btn-danger, .btn-info,
+.btn-secondary, .btn-light, .btn-outline-secondary { border-radius: 999px !important; }
+.btn-group > .btn:not(:last-child):not(.dropdown-toggle) { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+.btn-group > .btn:not(:first-child) { border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; }
+.input-group > .btn { border-radius: 0 12px 12px 0 !important; }
+.input-group > .btn:not(:last-child) { border-radius: 0 !important; }
+.input-group > .btn:first-child { border-radius: 12px 0 0 12px !important; }
+.badge { border-radius: 999px !important; }
+.page-link { border-radius: 999px !important; margin: 0 2px; }
+
+/* ── FORMS ── */
+.form-control, .form-select,
+.select2-container--bootstrap-5 .select2-selection,
+.select2-container .select2-selection { border-width: 1px !important; border-radius: 12px !important; }
+.form-control option, select option, select[multiple] option { background: var(--zeb-solid) !important; }
+.dataTables_wrapper .dataTables_filter input { border-radius: 999px !important; }
+
+/* ── FLOATING SURFACES: thick glass (menus sit inside blurred bars, so they are near-solid, not blurred again) ── */
+.dropdown-menu, .topbar-custom .dropdown-menu, .select2-dropdown, .tooltip-inner {
+    background: var(--zeb-float) !important;
+    border: 1px solid var(--zeb-edge) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--zeb-shadow-modal) !important;
+}
+.select2-dropdown { overflow: hidden; }
+.select2-search__field,
+.select2-container--default .select2-search--dropdown .select2-search__field { background: rgba(255, 255, 255, 0.06) !important; border-radius: 10px !important; }
+.dropdown-item { border-radius: 10px; }
+.dropdown-menu { padding: 6px !important; }
+.modal-content {
+    background: var(--zeb-glass-thick) !important;
+    -webkit-backdrop-filter: var(--zeb-blur); backdrop-filter: var(--zeb-blur);
+    border: 1px solid var(--zeb-edge) !important;
+    border-radius: 26px !important;
+    box-shadow: var(--zeb-shadow-modal), var(--zeb-shine) !important;
+}
+.modal-backdrop.show { background: #0a0b10 !important; opacity: 0.55 !important; }
+.alert { border-radius: 16px !important; }
+.table thead th { border-bottom-width: 1px !important; }
+
+/* ==========================================
+   WHITE (light) glass. Follows the top-bar sun/moon button: head.js sets data-bs-theme on <html>.
+   White is the default; the choice is remembered per browser.
+   ========================================== */
+html[data-bs-theme="light"] {
+    color-scheme: light;
+    --zeb-gold: #a8741a;
+    --zeb-gold-light: #c28a23;
+    --zeb-gold-subtle: rgba(194, 138, 35, 0.1);
+
+    --zeb-bg-body: #eef1f6;
+    --zeb-bg-card: rgba(255, 255, 255, 0.76);
+    --zeb-bg-input: rgba(255, 255, 255, 0.85);
+    --zeb-border: rgba(60, 60, 67, 0.12);
+    --zeb-border-light: rgba(60, 60, 67, 0.2);
+
+    --zeb-text-primary: #15181d;
+    --zeb-text-secondary: #4b5261;
+    --zeb-text-muted: #8a909c;
+
+    --zeb-success: #16a34a;
+    --zeb-warning: #d97706;
+    --zeb-info: #2563eb;
+    --zeb-danger: #dc2626;
+
+    --zeb-solid: #f7f8fb;
+    --zeb-glass: rgba(255, 255, 255, 0.62);
+    --zeb-glass-thick: rgba(252, 252, 254, 0.92);
+    --zeb-edge: rgba(255, 255, 255, 0.8);
+    --zeb-float: rgba(253, 253, 254, 0.97);
+    --zeb-on-gold: #1a1205;
+    --zeb-shine: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 0.5px rgba(255, 255, 255, 0.5);
+    --zeb-shadow: 0 1px 2px rgba(30, 34, 60, 0.04), 0 10px 30px -8px rgba(30, 34, 60, 0.1);
+    --zeb-shadow-bar: 0 1px 2px rgba(30, 34, 60, 0.05), 0 12px 32px -10px rgba(30, 34, 60, 0.18);
+    --zeb-shadow-modal: 0 4px 12px rgba(30, 34, 60, 0.08), 0 32px 80px -12px rgba(30, 34, 60, 0.34);
+    --zeb-wash-1: rgba(194, 138, 35, 0.16);
+    --zeb-wash-2: rgba(116, 176, 255, 0.3);
+    --zeb-wash-3: rgba(186, 160, 255, 0.24);
+    --zeb-wash-4: rgba(140, 220, 226, 0.22);
+
+    --bs-body-bg: var(--zeb-bg-body);
+    --bs-body-color: var(--zeb-text-primary);
+    --bs-secondary-bg: rgba(120, 120, 128, 0.08);
+    --bs-tertiary-bg: rgba(255, 255, 255, 0.76);
+    --bs-border-color: var(--zeb-border);
+    --bs-card-bg: var(--zeb-bg-card);
+}
+@media (prefers-reduced-transparency: reduce) {
+    html[data-bs-theme="light"] { --zeb-bg-card: #fff; --zeb-bg-input: #fff; --zeb-glass: #fdfdfe; --zeb-glass-thick: #fff; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    html[data-bs-theme="light"] { --zeb-glass: rgba(250, 251, 253, 0.97); --zeb-glass-thick: rgba(253, 253, 254, 0.98); }
+}
+
+/* Dark text on gold in the white theme (the dark theme uses the page colour there). */
+html[data-bs-theme="light"] .btn-primary,
+html[data-bs-theme="light"] .btn-primary:hover,
+html[data-bs-theme="light"] .btn-primary:focus,
+html[data-bs-theme="light"] .btn-outline-primary:hover,
+html[data-bs-theme="light"] #side-menu li a.active,
+html[data-bs-theme="light"] #side-menu li a.tp-link.active,
+html[data-bs-theme="light"] .page-item.active .page-link,
+html[data-bs-theme="light"] .nav-pills .nav-link.active,
+html[data-bs-theme="light"] .dataTables_wrapper .dataTables_paginate .paginate_button.current { color: var(--zeb-on-gold) !important; }
+html[data-bs-theme="light"] #side-menu li a.active i,
+html[data-bs-theme="light"] #side-menu li a.active svg,
+html[data-bs-theme="light"] #side-menu li a.tp-link.active i,
+html[data-bs-theme="light"] #side-menu li a.tp-link.active svg { color: var(--zeb-on-gold) !important; stroke: var(--zeb-on-gold) !important; }
+
+html[data-bs-theme="light"] .card-body h4.text-success { color: var(--zeb-success) !important; }
+html[data-bs-theme="light"] .card-body h4.text-warning { color: var(--zeb-warning) !important; }
+html[data-bs-theme="light"] .card-body h4.text-danger { color: var(--zeb-danger) !important; }
+html[data-bs-theme="light"] .table-striped > tbody > tr:nth-of-type(odd) > * { background: rgba(120, 120, 128, 0.05) !important; }
+html[data-bs-theme="light"] .text-dark { color: var(--zeb-text-primary) !important; }
+html[data-bs-theme="light"] .btn-close { filter: none !important; }
+html[data-bs-theme="light"] .modal-backdrop.show { background: #161822 !important; opacity: 0.32 !important; }
+html[data-bs-theme="light"] .logo-box .logo-lg img,
+html[data-bs-theme="light"] .account-page .auth-brand img { filter: none; }
+
+/* Selects: the dark file hard-codes #1a1a1a / #fff, so each needs a light twin. */
+html[data-bs-theme="light"] select.form-select,
+html[data-bs-theme="light"] select.form-control,
+html[data-bs-theme="light"] select[multiple],
+html[data-bs-theme="light"] .ts-wrapper, html[data-bs-theme="light"] .ts-control,
+html[data-bs-theme="light"] .choices, html[data-bs-theme="light"] .choices__inner,
+html[data-bs-theme="light"] .select2-container .select2-selection,
+html[data-bs-theme="light"] .select2-container--default .select2-selection--single,
+html[data-bs-theme="light"] .select2-container--default .select2-selection--multiple,
+html[data-bs-theme="light"] .select2-container--default .select2-search--dropdown .select2-search__field {
+    background-color: var(--zeb-bg-input) !important; color: var(--zeb-text-primary) !important; border-color: var(--zeb-border-light) !important;
+}
+html[data-bs-theme="light"] .form-select option, html[data-bs-theme="light"] .form-control option,
+html[data-bs-theme="light"] select option, html[data-bs-theme="light"] select[multiple] option {
+    background-color: #ffffff !important; color: var(--zeb-text-primary) !important;
+}
+html[data-bs-theme="light"] select.form-select option:checked, html[data-bs-theme="light"] .form-control option:checked,
+html[data-bs-theme="light"] select[multiple] option:checked, html[data-bs-theme="light"] select[multiple] option:hover {
+    background-color: #C28A23 !important; color: var(--zeb-on-gold) !important;
+}
+html[data-bs-theme="light"] .ts-dropdown, html[data-bs-theme="light"] .choices__list--dropdown, html[data-bs-theme="light"] .select2-dropdown {
+    background-color: var(--zeb-float) !important; color: var(--zeb-text-primary) !important; border-color: var(--zeb-edge) !important;
+}
+html[data-bs-theme="light"] .ts-dropdown .option, html[data-bs-theme="light"] .choices__list--dropdown .choices__item,
+html[data-bs-theme="light"] .select2-results__option, html[data-bs-theme="light"] .select2-container--default .select2-results__option {
+    color: var(--zeb-text-primary) !important; background-color: transparent !important;
+}
+html[data-bs-theme="light"] .ts-dropdown .option.active, html[data-bs-theme="light"] .ts-dropdown .option:hover,
+html[data-bs-theme="light"] .choices__list--dropdown .choices__item--selectable.is-highlighted,
+html[data-bs-theme="light"] .select2-results__option--highlighted,
+html[data-bs-theme="light"] .select2-container--default .select2-results__option--highlighted,
+html[data-bs-theme="light"] .select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background-color: #C28A23 !important; color: var(--zeb-on-gold) !important;
+}
+html[data-bs-theme="light"] .select2-container--default .select2-results__option[aria-selected="true"] { background-color: rgba(194, 138, 35, 0.18) !important; color: var(--zeb-text-primary) !important; }
+html[data-bs-theme="light"] .select2-container--default .select2-selection--multiple .select2-selection__rendered,
+html[data-bs-theme="light"] .select2-container--default .select2-selection--single .select2-selection__rendered,
+html[data-bs-theme="light"] .select2-container--default .select2-search--inline .select2-search__field { color: var(--zeb-text-primary) !important; }
+html[data-bs-theme="light"] .select2-container--default .select2-selection--single .select2-selection__arrow b { border-color: #4b5261 transparent transparent transparent !important; }
+html[data-bs-theme="light"] .select2-container--default .select2-selection__placeholder { color: var(--zeb-text-muted) !important; }
+html[data-bs-theme="light"] .select2-search__field { background: rgba(120, 120, 128, 0.08) !important; }
+
+/* The sun / moon button in the top bar. */
+#light-dark-mode { border-radius: 999px !important; }
+#light-dark-mode { display: inline-flex !important; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0 !important; background: var(--zeb-gold-subtle) !important; color: var(--zeb-gold) !important; }
+#light-dark-mode svg { width: 19px; height: 19px; }
+/* White theme shows the moon (tap for black); black theme shows the sun (tap for white). */
+html[data-bs-theme="light"] #light-dark-mode .dark-mode, html[data-bs-theme="dark"] #light-dark-mode .light-mode { display: inline !important; }
+html[data-bs-theme="light"] #light-dark-mode .light-mode, html[data-bs-theme="dark"] #light-dark-mode .dark-mode { display: none !important; }

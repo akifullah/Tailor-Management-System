@@ -22,8 +22,10 @@
 
     <!-- Dark Gold Theme -->
     <link href="{{ asset('assets/css/theme-dark-gold.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/css/theme-glass.css') }}?v=20261219" rel="stylesheet" type="text/css" />
+    <meta name="theme-color" content="#eef1f6">
 
-    <script src="{{ asset('assets/js/head.js') }}"></script>
+    <script src="{{ asset('assets/js/head.js') }}?v=20261219"></script>
 
 
 </head>
